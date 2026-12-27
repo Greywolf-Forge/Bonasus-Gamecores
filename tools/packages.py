@@ -54,13 +54,13 @@ def validate(index):
         seen = set()
         for package in profile["packages"]:
             name = filename(profile, package)
-            target = package["os"], package["arch"], package["library_sha256"]
+            target = package["os"], package["arch"], package["release"]
             require(target[0] in LIBRARIES and target[1] == "amd64", f"Unsupported target in {name}")
-            require(valid_digest(target[2]) and valid_digest(package["sha256"]), f"Invalid digest in {name}")
+            require(valid_digest(package["library_sha256"]) and valid_digest(package["sha256"]), f"Invalid digest in {name}")
             require(0 < package["size"] <= LIMIT, f"Invalid size in {name}")
             require(re.fullmatch("gc-[1-9][0-9]{0,8}", package["release"]), f"Invalid tag in {name}")
-            require(target not in seen and (name, package["release"]) not in seen, f"Duplicate {name}")
-            seen.update((target, (name, package["release"])))
+            require(target not in seen, f"Duplicate {name} in {package['release']}")
+            seen.add(target)
 
 
 def read(path, limit=LIMIT):
