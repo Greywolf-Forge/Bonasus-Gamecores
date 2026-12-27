@@ -1,24 +1,35 @@
 # Bonasus GameCores
 
-[Polski](#polski) · [English](#english)
-
-[Dla autorów modów](SDK/#polski) · [For mod authors](SDK/#english) · [ABI](ABI/) · [Indeks / Index](index.json)
+[Polski](#polski) · [English](#english) · [Releases](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases) · [Indeks / Index](index.json)
 
 ## Polski
 
-Tu będziemy wydawać biblioteki GameCore dla Bonasusa na Linux x64 i Windows x64. GameCore odpowiada za zasady gry w **Civilization IV: Beyond the Sword 3.19**. Niektóre mody mają własną bibliotekę, inne korzystają z tej z BTS.
+GameCore odpowiada za zasady gry w **Civilization IV: Beyond the Sword 3.19**. Tu znajdziesz biblioteki dla Bonasusa na Linux x64 i Windows x64. Potrzebujesz własnej instalacji BTS i wybranego moda. Zachowaj oryginalny plik `CvGameCoreDLL.dll`.
 
-[Jak Bonasus wybiera bibliotekę i jak przygotować pakiet](SDK/Packages.md#polski)
+W Bonasusie od alfy 1.12 otwórz **Load a Mod** i wybierz mod. Zielony znacznik oznacza, że możesz grać. Strzałka pobierze brakującą bibliotekę. Jeśli wolisz zainstalować ją ręcznie, wybierz swój system w tabeli poniżej i scal folder `Assets` z odpowiednim folderem gry lub moda.
 
-Przygotowujemy pierwsze wydanie. Do gry potrzebujesz własnej instalacji BTS i wybranego moda. Zachowaj oryginalny plik `CvGameCoreDLL.dll`.
+Sam BUG 4.4 korzysta z GameCore BTS. Dla BUG z BULL wybierz bibliotekę BULL. W [indeksie](index.json) sprawdzisz, czy dany profil ma już wydaną bibliotekę.
+
+[Dla autorów modów](SDK/#polski) · [Budowanie ze źródeł](SDK/Build.md#polski) · [Pakiety i aktualizacje](SDK/Packages.md#polski) · [ABI](ABI/)
 
 ## English
 
-This is where we'll release GameCore libraries for Bonasus on Linux x64 and Windows x64. GameCore handles the rules of **Civilization IV: Beyond the Sword 3.19**. Some mods have their own GameCore, while others use the one from BTS.
+GameCore handles the rules of **Civilization IV: Beyond the Sword 3.19**. This repository provides libraries for Bonasus on Linux x64 and Windows x64. You’ll need your own installation of BTS and the mod you want to play. Keep the original `CvGameCoreDLL.dll` in place.
 
-[How Bonasus picks a library and how to package one](SDK/Packages.md#english)
+In Bonasus alpha 1.12 or later, open **Load a Mod** and select a mod. A green check means you can play. Click the arrow to download a missing library. For a manual install, pick your system in the table below and merge the `Assets` folder into the game or mod’s own `Assets` folder.
 
-We're preparing the first release. You'll need your own installation of BTS and any mod you want to play. Keep the original `CvGameCoreDLL.dll` in place.
+BUG 4.4 on its own uses the BTS GameCore. If you have BUG with BULL, choose BULL. Check the [index](index.json) to see which profiles have published libraries.
+
+[For mod authors](SDK/#english) · [Build from source](SDK/Build.md#english) · [Packages and updates](SDK/Packages.md#english) · [ABI](ABI/)
+
+## [gc-1](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-1)
+
+| GameCore | Linux x64 | Windows x64 (experimental) |
+| --- | --- | --- |
+| BTS 3.19 · BUG 4.4 | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/bts319-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/bts319-windows-amd64.zip) |
+| BULL 1.2 · build 182 | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/bull182-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/bull182-windows-amd64.zip) |
+
+[BULL x64 · źródła / sources](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/bull182-source.zip) · [SHA256SUMS](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/SHA256SUMS)
 
 ## Profile / Profiles
 
