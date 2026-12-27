@@ -47,6 +47,36 @@ class Packages(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Wrong archive"):
             packages.check(self.index, "gc-1", self.out)
 
+    def test_rebuild_keeps_approval_for_identical_zip(self):
+        self.build()
+        first, = self.profile["packages"]
+        first["signature"] = "ab" * 64
+        repeated = self.root / "repeat"
+        self.build(repeated)
+        self.assertEqual(self.profile["packages"], [first])
+        archive = next(self.out.glob("*.zip"))
+        self.assertEqual(archive.read_bytes(), (repeated / archive.name).read_bytes())
+        (self.docs / "License.txt").write_text("Updated", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            self.build(self.root / "changed")
+        self.profile["packages"] = [first]
+        self.build(self.root / "later", release="gc-2")
+        self.assertNotIn("signature", self.profile["packages"][-1])
+
+    def test_approval_shape(self):
+        self.build()
+        item, = self.profile["packages"]
+        for invalid in ("", "FF" * 64, "ab" * 63, 42, None):
+            item["signature"] = invalid
+            with self.assertRaisesRegex(ValueError, "signature"):
+                packages.validate(self.index)
+
+    def test_reject_excess_notices(self):
+        for i in range(62):
+            (self.docs / f"License{i}.txt").write_text("Notice", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "entry count"):
+            self.build()
+
     def test_notice_only_release(self):
         self.build()
         first, = self.profile["packages"]

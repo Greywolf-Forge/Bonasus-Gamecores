@@ -57,7 +57,11 @@ def validate(index):
             target = package["os"], package["arch"], package["release"]
             require(target[0] in LIBRARIES and target[1] == "amd64", f"Unsupported target in {name}")
             require(valid_digest(package["library_sha256"]) and valid_digest(package["sha256"]), f"Invalid digest in {name}")
-            require(0 < package["size"] <= LIMIT, f"Invalid size in {name}")
+            require(type(package["size"]) is int and 0 < package["size"] <= LIMIT, f"Invalid size in {name}")
+            if "signature" in package:
+                signature = package["signature"]
+                require(isinstance(signature, str) and re.fullmatch("[0-9a-f]{128}", signature),
+                        f"Invalid signature format in {name}")
             require(re.fullmatch("gc-[1-9][0-9]{0,8}", package["release"]), f"Invalid tag in {name}")
             require(target not in seen, f"Duplicate {name} in {package['release']}")
             seen.add(target)
@@ -98,7 +102,8 @@ def pack(profile, system, release, source, out):
         name = "Notices/" + path.name
         require(is_notice(name), f"Invalid notice {name}")
         files[name] = read(path, 1 << 20)
-    require(len(files) > 2 and len({n.casefold() for n in files}) == len(files), "Missing or duplicate notices")
+    require(2 < len(files) <= 64, "Invalid entry count, expected 1 to 62 notices")
+    require(len({n.casefold() for n in files}) == len(files), "Duplicate notices")
     with zipfile.ZipFile(archive, "x") as z:
         for name, content in files.items():
             info = zipfile.ZipInfo(name)
@@ -116,7 +121,7 @@ def verify(profile, entry, folder):
     library = "Assets/" + LIBRARIES[entry["os"]]
     with zipfile.ZipFile(path) as z:
         names = z.namelist()
-        require(len(names) > 2 and len(names) == len({n.casefold() for n in names}), "Invalid entry count")
+        require(2 < len(names) <= 64 and len(names) == len({n.casefold() for n in names}), "Invalid entry count")
         for item in z.infolist():
             name = item.filename
             limit = LIMIT if name == library else 1 << 20
@@ -151,7 +156,9 @@ def build(index, release, source, out):
             directory = source / (system + "-amd64") / profile["id"]
             if directory.is_dir():
                 item = pack(profile, system, release, directory, out)
-                if item not in profile["packages"]:
+                # A signature belongs to the reviewed index entry, outside the ZIP.
+                if not any(item == {k: v for k, v in old.items() if k != "signature"}
+                           for old in profile["packages"]):
                     profile["packages"].append(item)
     check(index, release, out)
     (out / "index.json").write_bytes(encode(index))
