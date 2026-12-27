@@ -3,6 +3,7 @@ import contextlib
 import ctypes
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -56,8 +57,10 @@ class SourceBuild(unittest.TestCase):
         if not (prefix / "include/python3.14/Python.h").is_file() or not (prefix / "lib/libpython3.14.so").is_file():
             self.skipTest("Missing CPython headers or shared library")
         self.save()
+        compiler = self.root / "g++"
+        compiler.symlink_to(shutil.which("g++"))
         args = SimpleNamespace(system="linux", source=self.sources, python=prefix, pybind11=self.root,
-                               cxx=None, jobs=2, output=self.root / "build")
+                               cxx=os.path.relpath(compiler), jobs=2, output=self.root / "build")
         (self.root / "pybind11").mkdir()
         (self.root / "pybind11/pybind11.h").touch()
         (self.sdk / "CvGameCoreDLL.h").write_text("constexpr int first = 41;\n")

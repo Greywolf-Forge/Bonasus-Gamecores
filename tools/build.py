@@ -37,6 +37,10 @@ def build(args):
     windows = args.system == "windows"
     features, cfg = recipe(args.source, args.system)
     cxx = args.cxx or ("x86_64-w64-mingw32-g++" if windows else "g++")
+    executable = shutil.which(cxx)
+    if executable is None:
+        raise FileNotFoundError(f"Compiler not found: {cxx}")
+    cxx = str(Path(executable).absolute())
     machine = subprocess.check_output([cxx, "-dumpmachine"], text=True).strip()
     if not machine.startswith("x86_64-") or ("mingw" if windows else "linux") not in machine:
         raise ValueError(f"Wrong compiler target {machine}")
