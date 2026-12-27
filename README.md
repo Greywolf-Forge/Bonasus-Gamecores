@@ -6,7 +6,9 @@
 
 GameCore odpowiada za zasady gry w **Civilization IV: Beyond the Sword 3.19**. Tu znajdziesz biblioteki dla Bonasusa na Linux x64 i Windows x64. Potrzebujesz własnej instalacji BTS i wybranego moda. Zachowaj oryginalny plik `CvGameCoreDLL.dll`.
 
-W Bonasusie od alfy 1.12 otwórz **Load a Mod** i wybierz mod. Zielony znacznik oznacza, że możesz grać. Strzałka pobierze brakującą bibliotekę. Jeśli wolisz zainstalować ją ręcznie, wybierz swój system w tabeli poniżej i scal folder `Assets` z odpowiednim folderem gry lub moda.
+W Bonasusie od alfy 1.12 otwórz **Load a Mod** i wybierz mod. Zielony znacznik oznacza, że możesz grać. Strzałka pobierze brakującą bibliotekę.
+
+Przy ręcznej instalacji wybierz swój system w tabeli poniżej. Otwórz `Assets` wewnątrz ZIP-a. Skopiuj sam plik `libCvGameCoreDLL.so` lub `X5GameCore.dll` obok oryginalnego `CvGameCoreDLL.dll`. Dla BTS i samego BUG to `Beyond the Sword/Assets`, dla BULL to `Assets` w katalogu moda.
 
 Sam BUG 4.4 korzysta z GameCore BTS. Dla BUG z BULL wybierz bibliotekę BULL. W [indeksie](index.json) sprawdzisz, czy dany profil ma już wydaną bibliotekę.
 
@@ -16,7 +18,9 @@ Sam BUG 4.4 korzysta z GameCore BTS. Dla BUG z BULL wybierz bibliotekę BULL. W 
 
 GameCore handles the rules of **Civilization IV: Beyond the Sword 3.19**. This repository provides libraries for Bonasus on Linux x64 and Windows x64. You’ll need your own installation of BTS and the mod you want to play. Keep the original `CvGameCoreDLL.dll` in place.
 
-In Bonasus alpha 1.12 or later, open **Load a Mod** and select a mod. A green check means you can play. Click the arrow to download a missing library. For a manual install, pick your system in the table below and merge the `Assets` folder into the game or mod’s own `Assets` folder.
+In Bonasus alpha 1.12 or later, open **Load a Mod** and select a mod. A green check means you can play. Click the arrow to download a missing library.
+
+For a manual install, pick your system in the table below. Open `Assets` inside the ZIP. Copy just `libCvGameCoreDLL.so` or `X5GameCore.dll` next to the original `CvGameCoreDLL.dll`. Use `Beyond the Sword/Assets` for BTS and standalone BUG, or the mod’s own `Assets` directory for BULL.
 
 BUG 4.4 on its own uses the BTS GameCore. If you have BUG with BULL, choose BULL. Check the [index](index.json) to see which profiles have published libraries.
 
