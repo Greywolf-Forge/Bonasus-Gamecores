@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "profiles": [
+    {
+      "id": "bts319",
+      "name": "Civilization IV: Beyond the Sword",
+      "version": "3.19",
+      "sdk": "Forge 643476e",
+      "abi": 1,
+      "original_dll_sha256": [
+        "7f9f23905177396972f87a168ec785f006be1d5b9ff730484b05c565a9396278",
+        "9837629e59f23bfcb634fdf3908af0838fa53cd2595b0da99ef3a668efc96269"
+      ],
+      "credits": "Firaxis Games / 2K, Bonasus contributors",
+      "license": "See Notices/ in each package",
+      "packages": []
+    },
+    {
+      "id": "bull182",
+      "name": "BULL",
+      "version": "1.2",
+      "sdk": "build 182",
+      "abi": 1,
+      "original_dll_sha256": [
+        "5e4711f089ba07ae769ca8eb517596086d29b3204b293a243f4b4226b7d01abc"
+      ],
+      "credits": "Firaxis Games / 2K, The BUG Mod",
+      "license": "See Notices/ in each package",
+      "packages": []
+    },
+    {
+      "id": "and1091",
+      "name": "Rise of Mankind – A New Dawn",
+      "version": "r1091",
+      "sdk": "r1091",
+      "abi": 1,
+      "original_dll_sha256": [
+        "a5a88ede5b0183cc5617c0f672fa74bfb62e7b8d76c7d5b856fed3647759e129"
+      ],
+      "credits": "Firaxis Games / 2K, A New Dawn contributors, Ramsey Kant (ByteBuffer), Boost",
+      "license": "See Notices/ in each package",
+      "packages": []
+    },
+    {
+      "id": "doc328824c5",
+      "name": "RFC Dawn of Civilization",
+      "version": "1.18.4",
+      "sdk": "1.18.4",
+      "abi": 1,
+      "original_dll_sha256": [
+        "328824c5b879a9b130560df38e1e1af152fa65a0fabdcf7452bbdfddb72ced85"
+      ],
+      "credits": "Firaxis Games / 2K, Daniel Günther (MIT for his contributions)",
+      "license": "See Notices/ in each package",
+      "packages": []
+    },
+    {
+      "id": "ri5563",
+      "name": "Realism Invictus",
+      "version": "3.81",
+      "sdk": "r5563",
+      "abi": 1,
+      "original_dll_sha256": [
+        "6e98b61c916c1e09bf5b0e7c9f2b4daa0a5391623e0b3ddab4435f131e79118a"
+      ],
+      "credits": "Firaxis Games / 2K, Realism Invictus team",
+      "license": "See Notices/ in each package",
+      "packages": []
+    },
+    {
+      "id": "ri5681",
+      "name": "Realism Invictus",
+      "version": "4.0",
+      "sdk": "r5681",
+      "abi": 1,
+      "original_dll_sha256": [
+        "7619afc7fc882fe168c620f055a5f478c20b4e58ba72fa4e5168ba9afc6b53bf"
+      ],
+      "credits": "Firaxis Games / 2K, Realism Invictus team",
+      "license": "See Notices/ in each package",
+      "packages": []
+    }
+  ]
+}
