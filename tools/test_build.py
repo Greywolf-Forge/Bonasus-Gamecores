@@ -39,7 +39,8 @@ class SourceBuild(unittest.TestCase):
 
     def test_invalid_recipe(self):
         for key, value in [("units", ["../base.cpp"]), ("units", ["base.cpp"] * 2),
-                           ("cpp20", ["base.cpp"]), ("precompile", ["stray.cpp"])]:
+                           ("cpp20", ["base.cpp"]), ("precompile", ["stray.cpp"]),
+                           ("boost_thread", ["../outside.cpp"]), ("boost_thread", ["a/b.cpp", "c/b.cpp"])]:
             with self.subTest(key=key, value=value):
                 self.spec["linux"] = dict(self.config, **{key: value})
                 self.save()
@@ -56,6 +57,9 @@ class SourceBuild(unittest.TestCase):
         prefix = Path(sys.base_prefix)
         if not (prefix / "include/python3.14/Python.h").is_file() or not (prefix / "lib/libpython3.14.so").is_file():
             self.skipTest("Missing CPython headers or shared library")
+        self.config.update(boost_thread=["lib/thread.cpp"], local_allocator=True, features=["TARGET_FEATURE"])
+        (self.sdk / "lib").mkdir()
+        (self.sdk / "lib/thread.cpp").write_text('extern "C" int first_value() { return 40; }\n')
         self.save()
         compiler = self.root / "g++"
         compiler.symlink_to(shutil.which("g++"))
@@ -63,14 +67,15 @@ class SourceBuild(unittest.TestCase):
                                cxx=os.path.relpath(compiler), jobs=2, output=self.root / "build")
         (self.root / "pybind11").mkdir()
         (self.root / "pybind11/pybind11.h").touch()
-        (self.sdk / "CvGameCoreDLL.h").write_text("constexpr int first = 41;\n")
-        (self.sdk / "base.cpp").write_text('#ifdef TEST_BUILD\nextern "C" int value() { return first; }\n#endif\n')
+        (self.sdk / "CvGameCoreDLL.h").write_text('extern "C" int first_value();\n')
+        (self.sdk / "base.cpp").write_text('#ifdef TARGET_FEATURE\nextern "C" int value() { return first_value()+1; }\n#endif\n')
         (self.sdk / "extra.cpp").write_text('consteval int one() { return 1; }\nextern "C" int value();\n'
                                              'extern "C" int answer() { return value() + one(); }\n')
         with contextlib.redirect_stdout(io.StringIO()):
             build.build(args)
         lib = ctypes.CDLL(str(args.output / "libCvGameCoreDLL.so"))
         self.assertEqual(lib.answer(), 42)
+        self.assertFalse(hasattr(lib, "first_value"))
         with self.assertRaises(FileExistsError):
             build.build(args)
 
