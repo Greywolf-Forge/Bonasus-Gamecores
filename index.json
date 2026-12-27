@@ -13,7 +13,24 @@
       ],
       "credits": "Firaxis Games / 2K, Bonasus contributors",
       "license": "See Notices/ in each package",
-      "packages": []
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-1",
+          "library_sha256": "1246cdf49ce537c0d302c085937291f8c0fd42226e33bc4d65512577e62954de",
+          "sha256": "bcea7cdc07f35f1a22f61d78ee80d98e9a94c6797edb7b892323d23108e10c23",
+          "size": 2788334
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-1",
+          "library_sha256": "88b941d6f88cf8597cb07f7e2f8bb6823d7bbb0f317f27defd4d3a0d3049c7e3",
+          "sha256": "d0e913d695075d8d1947d7ef82bd32bd64b8a18151c13eef6faec87c0f85c8bb",
+          "size": 2439239
+        }
+      ]
     },
     {
       "id": "bull182",
@@ -26,7 +43,24 @@
       ],
       "credits": "Firaxis Games / 2K, The BUG Mod",
       "license": "See Notices/ in each package",
-      "packages": []
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-1",
+          "library_sha256": "b68836eef40cf41eba523cc0cc049e1931bfc3931a9a28a2f2cc2cb26ca9d105",
+          "sha256": "b3889d383e2a6b6cc3551b95dfe0d620ff3f5ed281d2f297017d27c6b4ecedf1",
+          "size": 3194144
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-1",
+          "library_sha256": "2062e405f19c8bbb031ad24e8e7edd4235941a1f49ce79637951cf1bbfa569c1",
+          "sha256": "d5e37fa19115183f6b7f614bce4be564bcf524868357311c4a30642f6d78d9b6",
+          "size": 2764430
+        }
+      ]
     },
     {
       "id": "and1091",
