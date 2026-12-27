@@ -2,6 +2,8 @@
 
 [Polski](#polski) · [English](#english)
 
+[Dla autorów modów](SDK/#polski) · [For mod authors](SDK/#english) · [ABI](ABI/)
+
 ## Polski
 
 Tu będziemy wydawać biblioteki GameCore dla Bonasusa na Linux x64 i Windows x64. GameCore odpowiada za zasady gry w **Civilization IV: Beyond the Sword 3.19**. Niektóre mody mają własną bibliotekę, inne korzystają z tej z BTS.
