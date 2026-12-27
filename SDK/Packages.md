@@ -10,6 +10,8 @@ Bonasus sprawdza sumę SHA-256 oryginalnego pliku `Assets/CvGameCoreDLL.dll`. Gd
 
 Każdy profil w [indeksie](../index.json) opisuje wersję moda, rewizję SDK, obsługiwane oryginalne DLL i wersję [ABI](../ABI/). Pakiet określa system, architekturę, tag wydania, rozmiar ZIP-a i dwie sumy SHA-256. Jedna dotyczy całego archiwum, druga samej biblioteki. Bonasus musi mieć zgodny adapter i znać sumę danej biblioteki. Dopisanie adresu do indeksu nie daje silnikowi obsługi nowego SDK.
 
+Dla danego profilu, systemu i architektury można umieścić jeden ZIP w każdym wydaniu. Jeśli poprawiasz tylko licencję lub listę autorów, użyj tej samej biblioteki i nowego numeru wydania. Spośród pakietów z pasującą biblioteką Bonasus przy pobieraniu wybiera najwyższy numer, np. `gc-10` przed `gc-9`.
+
 ### Przygotowanie wydania
 
 Użyj Pythona 3.10 lub nowszego. Uruchom polecenia z katalogu repozytorium. Przykład zakłada, że masz już zatwierdzone biblioteki dla swojego SDK. Paker nie kompiluje kodu. W `input` umieść tylko profile i systemy, które wydajesz.
@@ -36,6 +38,8 @@ input/
 Bonasus checks the SHA-256 of the original `Assets/CvGameCoreDLL.dll`. A mod without a DLL uses the BTS rules. This is why standalone BUG 4.4 and BUG with BULL can use the same folder name and need different libraries. The two versions of Realism Invictus have separate profiles.
 
 Each [index](../index.json) profile lists the mod version, SDK revision, known original DLLs and [ABI](../ABI/) version. Each package lists its OS, architecture, release tag, ZIP size and two SHA-256 digests. One covers the archive, the other the library itself. Bonasus needs a matching adapter and a known library digest. Adding a package to the index alone cannot enable a new SDK.
+
+Each release can contain one ZIP per profile, operating system and architecture. To correct a license or credit, keep the library and use a new release number. When downloading, Bonasus picks the highest release number with a matching library, for example `gc-10` over `gc-9`.
 
 ### Preparing a release
 
