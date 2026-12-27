@@ -1,6 +1,6 @@
 # GameCore for your mod
 
-[Polski](#polski) · [English](#english) · [Pakowanie / Packaging](Packages.md)
+[Polski](#polski) · [English](#english) · [Budowanie / Building](Build.md) · [Pakowanie / Packaging](Packages.md)
 
 ## Polski
 

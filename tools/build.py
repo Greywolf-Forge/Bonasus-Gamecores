@@ -1,0 +1,111 @@
+# SPDX-License-Identifier: MIT
+"""Compile a GameCore source bundle on Linux with GCC or MinGW-w64."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+
+
+def recipe(root, system):
+    spec = json.loads((root / "sources.json").read_bytes())
+    config = spec[system]
+    units = config["units"]
+    if not isinstance(units, list) or not units or len(set(units)) != len(units) or any(
+        not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*\.cpp", name) for name in units
+    ):
+        raise ValueError("Invalid translation unit list")
+    if set(units) != {p.name for p in (root / system).glob("*.cpp")}:
+        raise ValueError("Source tree differs from the translation unit list")
+    for option in ("precompile", "cpp20"):
+        if not set(config.get(option, [])) <= set(units):
+            raise ValueError(f"Unknown translation unit in {option}")
+    if set(config.get("cpp20", [])) & set(config.get("precompile", [])):
+        raise ValueError("A C++20 unit cannot use the C++17 precompiled header")
+    for feature in spec["features"]:
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", feature):
+            raise ValueError(f"Invalid feature {feature}")
+    return spec["features"], config
+
+
+def build(args):
+    if args.jobs < 1:
+        raise ValueError("Expected a positive job count")
+    windows = args.system == "windows"
+    features, cfg = recipe(args.source, args.system)
+    cxx = args.cxx or ("x86_64-w64-mingw32-g++" if windows else "g++")
+    machine = subprocess.check_output([cxx, "-dumpmachine"], text=True).strip()
+    if not machine.startswith("x86_64-") or ("mingw" if windows else "linux") not in machine:
+        raise ValueError(f"Wrong compiler target {machine}")
+    py, work = args.python.resolve(), args.output.resolve()
+    headers = py / ("include" if windows else "include/python3.14")
+    if not (headers / "Python.h").is_file() or not (args.pybind11 / "pybind11/pybind11.h").is_file():
+        raise ValueError("Expected CPython 3.14 and pybind11 headers")
+    if work.is_relative_to((args.source / args.system).resolve()):
+        raise ValueError("Choose an output directory outside the source tree")
+    work.mkdir(parents=True, exist_ok=False)
+    sdk = work / "sdk"
+    shutil.copytree(args.source / args.system, sdk)
+    flags = ["-std=c++17", "-Dregister=", "-DFINAL_RELEASE=1", "-D_USRDLL=1",
+             "-mfpmath=387", "-fno-tree-vectorize", "-ftrivial-auto-var-init=zero",
+             "-Wno-deprecated-declarations", "-Wno-template-body", "-fwrapv", "-DNDEBUG",
+             "-O1" if cfg.get("cpp20") else "-O2", "-I" + str(sdk),
+             "-I" + str(args.pybind11.resolve()), "-isystem", str(headers),
+             f"-ffile-prefix-map={sdk}=.", *("-D" + f for f in features)]
+    if windows:
+        flags.extend(["-g0", "-Wa,-mbig-obj"])
+    else:
+        flags.append("-fPIC")
+
+    def compile_one(name):
+        options = []
+        obj = work / (Path(name).stem + ".o")
+        if name == "CvGameCoreDLL.h":
+            obj = sdk / (name + ".gch")
+            options = ["-x", "c++-header"]
+        elif name in cfg.get("precompile", []):
+            options = ["-include", "CvGameCoreDLL.h", "-Werror=invalid-pch"]
+        if name in cfg.get("cpp20", []):
+            options.append("-std=c++20")
+        source = str(sdk / name) if windows else name
+        log = work / (name + ".log")
+        with log.open("wb") as stream:
+            cmd = [cxx, *flags, *options, "-c", source, "-o", str(obj)]
+            if subprocess.run(cmd, cwd=sdk, stdout=stream, stderr=stream).returncode:
+                raise RuntimeError(f"Compilation failed for {name}. See {log}")
+        return obj
+
+    if cfg.get("precompile"):
+        compile_one("CvGameCoreDLL.h")
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        objects = list(pool.map(compile_one, cfg["units"]))
+    name = "X5GameCore.dll" if windows else "libCvGameCoreDLL.so"
+    if windows:
+        # Do not let the linker's output path determine the preferred image base.
+        link = ["-Wl,--no-insert-timestamp,--export-all-symbols,--disable-auto-image-base"]
+        libs = [py / "libs/python314.lib", "-lpsapi"]
+        if args.mingw_lib:
+            libs.insert(0, "-L" + str(args.mingw_lib.resolve()))
+    else:
+        link = ["-Wl,-z,defs", "-Wl,-soname," + name]
+        libs = [f"-L{py}/lib", f"-Wl,-rpath,{py}/lib", "-lpython3.14", "-ldl", "-pthread"]
+    image = work / name
+    subprocess.run([cxx, "-shared", *link, "-o", image, *objects, *libs], check=True)
+    print(f"{len(objects)} files compiled")
+    print(sha256(image.read_bytes()).hexdigest(), image.name)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("system", choices=("linux", "windows"))
+    parser.add_argument("output", type=Path, help="new directory for build products")
+    parser.add_argument("--python", type=Path, required=True, help="target CPython 3.14 prefix")
+    parser.add_argument("--pybind11", type=Path, required=True, help="pybind11 include directory")
+    parser.add_argument("--cxx", help="compiler executable")
+    parser.add_argument("--mingw-lib", type=Path, help="additional MinGW runtime library directory")
+    parser.add_argument("-j", "--jobs", type=int, default=2)
+    build(parser.parse_args())
