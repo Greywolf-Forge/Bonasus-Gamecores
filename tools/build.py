@@ -20,15 +20,24 @@ def recipe(root, system):
         raise ValueError("Invalid translation unit list")
     if set(units) != {p.name for p in (root / system).glob("*.cpp")}:
         raise ValueError("Source tree differs from the translation unit list")
-    for option in ("precompile", "cpp20"):
+    for option in ("precompile", "cpp20", "hidden"):
         if not set(config.get(option, [])) <= set(units):
             raise ValueError(f"Unknown translation unit in {option}")
     if set(config.get("cpp20", [])) & set(config.get("precompile", [])):
         raise ValueError("A C++20 unit cannot use the C++17 precompiled header")
-    for feature in spec["features"]:
+    threads = config.get("boost_thread", [])
+    if threads:
+        if system != "linux" or len(threads) != len(set(threads)) or any(
+            not re.fullmatch(r"[a-zA-Z0-9_]+/[a-zA-Z0-9_]+\.cpp", name) for name in threads
+        ):
+            raise ValueError("Invalid Boost.Thread units")
+        if len({Path(s).stem for s in threads}) != len(threads):
+            raise ValueError("Duplicate Boost.Thread object")
+    features = config.get("features", spec["features"])
+    for feature in features:
         if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", feature):
             raise ValueError(f"Invalid feature {feature}")
-    return spec["features"], config
+    return features, config
 
 
 def build(args):
@@ -63,10 +72,15 @@ def build(args):
         flags.extend(["-g0", "-Wa,-mbig-obj"])
     else:
         flags.append("-fPIC")
+        if cfg.get("boost_thread"):
+            flags.append("-pthread")
+        if cfg.get("local_allocator"):
+            flags.append("-fno-sized-deallocation")
 
     def compile_one(name):
         options = []
-        obj = work / (Path(name).stem + ".o")
+        obj = (work / "objects" / name).with_suffix(".o")
+        obj.parent.mkdir(parents=True, exist_ok=True)
         if name == "CvGameCoreDLL.h":
             obj = sdk / (name + ".gch")
             options = ["-x", "c++-header"]
@@ -74,8 +88,11 @@ def build(args):
             options = ["-include", "CvGameCoreDLL.h", "-Werror=invalid-pch"]
         if name in cfg.get("cpp20", []):
             options.append("-std=c++20")
+        if name in cfg.get("hidden", []):
+            options.append("-fvisibility=hidden")
         source = str(sdk / name) if windows else name
         log = work / (name + ".log")
+        log.parent.mkdir(parents=True, exist_ok=True)
         with log.open("wb") as stream:
             cmd = [cxx, *flags, *options, "-c", source, "-o", str(obj)]
             if subprocess.run(cmd, cwd=sdk, stdout=stream, stderr=stream).returncode:
@@ -85,6 +102,7 @@ def build(args):
     if cfg.get("precompile"):
         compile_one("CvGameCoreDLL.h")
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        threads = list(pool.map(compile_one, cfg.get("boost_thread", [])))
         objects = list(pool.map(compile_one, cfg["units"]))
     name = "X5GameCore.dll" if windows else "libCvGameCoreDLL.so"
     if windows:
@@ -95,10 +113,21 @@ def build(args):
             libs.insert(0, "-L" + str(args.mingw_lib.resolve()))
     else:
         link = ["-Wl,-z,defs", "-Wl,-soname," + name]
-        libs = [f"-L{py}/lib", f"-Wl,-rpath,{py}/lib", "-lpython3.14", "-ldl", "-pthread"]
+        libs = [f"-L{py}/lib", f"-Wl,-rpath,{py}/lib", "-lpython3.14", "-ldl", "-lm"]
+        if threads:
+            archive = work / "libboost_thread.a"
+            subprocess.run(["ar", "rcs", archive, *threads], check=True)
+            link.append("-Wl,--exclude-libs," + archive.name)
+            libs.insert(0, archive)
+        else:
+            libs.append("-pthread")
+        if cfg.get("local_allocator"):
+            symbols = work / "local.map"
+            symbols.write_text("{ local: _ZnwmRKSt9nothrow_t; };\n", encoding="ascii")
+            link.extend(["-Wl,-Bsymbolic-functions", "-Wl,--version-script=" + str(symbols)])
     image = work / name
     subprocess.run([cxx, "-shared", *link, "-o", image, *objects, *libs], check=True)
-    print(f"{len(objects)} files compiled")
+    print(f"{len(objects) + len(threads)} files compiled")
     print(sha256(image.read_bytes()).hexdigest(), image.name)
 
 
