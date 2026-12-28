@@ -25,6 +25,13 @@ def recipe(root, system):
             raise ValueError(f"Unknown translation unit in {option}")
     if set(config.get("cpp20", [])) & set(config.get("precompile", [])):
         raise ValueError("A C++20 unit cannot use the C++17 precompiled header")
+    if "optimization" in config and (type(config["optimization"]) is not int or config["optimization"] not in (1, 2)):
+        raise ValueError("Expected optimization level 1 or 2")
+    for key in ("ndebug", "lto"):
+        if key in config and type(config[key]) is not bool:
+            raise ValueError(f"Expected a boolean for {key}")
+    if config.get("lto") and system != "linux":
+        raise ValueError("Link-time optimization is only supported for Linux")
     threads = config.get("boost_thread", [])
     if threads:
         if system != "linux" or len(threads) != len(set(threads)) or any(
@@ -62,35 +69,45 @@ def build(args):
     work.mkdir(parents=True, exist_ok=False)
     sdk = work / "sdk"
     shutil.copytree(args.source / args.system, sdk)
+    level = cfg.get("optimization", 1 if cfg.get("cpp20") else 2)
     flags = ["-std=c++17", "-Dregister=", "-DFINAL_RELEASE=1", "-D_USRDLL=1",
              "-mfpmath=387", "-fno-tree-vectorize", "-ftrivial-auto-var-init=zero",
-             "-Wno-deprecated-declarations", "-Wno-template-body", "-fwrapv", "-DNDEBUG",
-             "-O1" if cfg.get("cpp20") else "-O2", "-I" + str(sdk),
+             "-Wno-deprecated-declarations", "-Wno-template-body", "-fwrapv",
+             f"-O{level}", "-I" + str(sdk),
              "-I" + str(args.pybind11.resolve()), "-isystem", str(headers),
              f"-ffile-prefix-map={sdk}=.", *("-D" + f for f in features)]
+    if cfg.get("ndebug", True):
+        flags.append("-DNDEBUG")
     if windows:
         flags.extend(["-g0", "-Wa,-mbig-obj"])
     else:
         flags.append("-fPIC")
+        if cfg.get("lto"):
+            flags.extend(["-fno-semantic-interposition", "-fno-plt", "-flto", "-fno-fat-lto-objects", "-g1"])
         if cfg.get("boost_thread"):
             flags.append("-pthread")
         if cfg.get("local_allocator"):
             flags.append("-fno-sized-deallocation")
 
+    # A .gch beside the SDK header would also be picked up by translation
+    # units that include it directly and opted out of precompilation.
+    pch = work / "pch.h"
+
     def compile_one(name):
         options = []
+        source = str(sdk / name) if windows else name
         obj = (work / "objects" / name).with_suffix(".o")
         obj.parent.mkdir(parents=True, exist_ok=True)
-        if name == "CvGameCoreDLL.h":
-            obj = sdk / (name + ".gch")
+        if name == pch.name:
+            source = str(pch)
+            obj = pch.with_suffix(".h.gch")
             options = ["-x", "c++-header"]
         elif name in cfg.get("precompile", []):
-            options = ["-include", "CvGameCoreDLL.h", "-Werror=invalid-pch"]
+            options = ["-include", str(pch), "-Werror=invalid-pch"]
         if name in cfg.get("cpp20", []):
             options.append("-std=c++20")
         if name in cfg.get("hidden", []):
             options.append("-fvisibility=hidden")
-        source = str(sdk / name) if windows else name
         log = work / (name + ".log")
         log.parent.mkdir(parents=True, exist_ok=True)
         with log.open("wb") as stream:
@@ -100,7 +117,8 @@ def build(args):
         return obj
 
     if cfg.get("precompile"):
-        compile_one("CvGameCoreDLL.h")
+        pch.write_text('#include "CvGameCoreDLL.h"\n', encoding="ascii")
+        compile_one(pch.name)
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         threads = list(pool.map(compile_one, cfg.get("boost_thread", [])))
         objects = list(pool.map(compile_one, cfg["units"]))
@@ -121,10 +139,15 @@ def build(args):
             libs.insert(0, archive)
         else:
             libs.append("-pthread")
+        if cfg.get("lto"):
+            # Keep only dependencies used by the final optimized image.
+            link.extend(["-fPIC", f"-O{level}", "-g", f"-flto={min(args.jobs, 4)}", "-Wl,--as-needed"])
+        if cfg.get("lto") or cfg.get("local_allocator"):
+            link.append("-Wl,-Bsymbolic-functions")
         if cfg.get("local_allocator"):
             symbols = work / "local.map"
             symbols.write_text("{ local: _ZnwmRKSt9nothrow_t; };\n", encoding="ascii")
-            link.extend(["-Wl,-Bsymbolic-functions", "-Wl,--version-script=" + str(symbols)])
+            link.append("-Wl,--version-script=" + str(symbols))
     image = work / name
     subprocess.run([cxx, "-shared", *link, "-o", image, *objects, *libs], check=True)
     print(f"{len(objects) + len(threads)} files compiled")
