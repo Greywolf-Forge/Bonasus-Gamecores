@@ -15,7 +15,7 @@ Porter przygotowuje z kodu C++ moda dwa zestawy źródeł x64, dla Linuksa i Win
 
 ### Od źródeł do testu
 
-Wykonaj [przykład](#examples) z własnymi ścieżkami. Wskaż nowy katalog poza grą i źródłami. Porter działa lokalnie, czyta pliki wejściowe i nie uruchamia DLL ani Makefile moda. Rozpoznaje wersję po SHA-256 oryginalnej biblioteki. Dla [znanych profili](#profiles) sprawdza też zgodność plików SDK i wyników konwersji z [zapisanymi sumami](../tools/porter/inputs.json).
+Wykonaj [przykład](#examples) z własnymi ścieżkami. Wskaż nowy katalog poza grą i źródłami. Porter działa lokalnie, czyta pliki wejściowe i nie uruchamia DLL ani Makefile moda. Czyta też listę źródeł z projektu Visual C++, jeśli wybierzesz `--vcproj`. Rozpoznaje wersję po SHA-256 oryginalnej biblioteki. Dla [znanych profili](#profiles) sprawdza też zgodność plików SDK i wyników konwersji z [zapisanymi sumami](../tools/porter/inputs.json).
 
 Przy błędzie `mod SDK` sprawdź rewizję kodu i zakończenia linii. Przy błędzie `overlapping` sprawdź wskazany plik. Kod moda i zmiany potrzebne na x64 dotyczą tego samego fragmentu. Zachowaj działanie moda, dodaj test i zgłoś potrzebną zmianę w porterze.
 
@@ -38,7 +38,7 @@ The porter takes a mod’s C++ SDK and prepares x64 sources for Linux and Window
 
 ### From source to testing
 
-Follow the [example](#examples) with your own paths. Choose a new output directory outside the game and source trees. The porter works offline. It reads the inputs without running the mod’s DLL or Makefile. It identifies the original DLL by SHA-256. For [known profiles](#profiles) it also checks the SDK files and generated trees against [recorded digests](../tools/porter/inputs.json).
+Follow the [example](#examples) with your own paths. Choose a new output directory outside the game and source trees. The porter works offline. It reads the inputs without running the mod’s DLL or Makefile. Use `--vcproj` to select files from a Visual C++ project. It identifies the original DLL by SHA-256. For [known profiles](#profiles) it also checks the SDK files and generated trees against [recorded digests](../tools/porter/inputs.json).
 
 For a `mod SDK` mismatch, check the exact revision and line endings. An `overlapping` error identifies a file where the mod and the x64 port change the same section. Check the original behavior, add a test and propose a change to the porter.
 
@@ -110,4 +110,5 @@ python3 tools/build.py "$SOURCE" windows out-windows --python "$PY_WINDOWS" --py
 | --- | --- | --- |
 | `--feature NAME` | Dodaj symbol preprocesora używany przez mod. Opcję można powtarzać. | Add a preprocessor symbol used by the mod. Repeat for more symbols. |
 | `--makefile` | Wybierz pliki na podstawie pojedynczego wiersza `Final_Release_OBJS = Final_Release/Nazwa.obj …` w `Makefile`. | Select units from one `Final_Release_OBJS = Final_Release/Name.obj …` line in `Makefile`. |
+| `--vcproj` | Wybierz pliki z konfiguracji `Final Release\|Win32` w `CvGameCoreDLL.vcproj` zamiast `--makefile`. | Select sources from the `Final Release\|Win32` configuration in `CvGameCoreDLL.vcproj` instead of `--makefile`. |
 | `--instantiate-xml` | Dodaj jawne konkretyzacje szablonów do wczytywania XML, jeśli wymaga tego SDK. | Add explicit template instantiations for XML loaders if required by the SDK. |

@@ -9,6 +9,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 import zipfile
 
 TOOLS = Path(__file__).resolve().parent
@@ -145,12 +146,40 @@ def output_digest(directory):
     return digest.hexdigest()
 
 
+def vcproj_files(source, names):
+    path = source / "CvGameCoreDLL.vcproj"
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"Expected a regular Visual C++ project at {path}")
+    root = ET.parse(path).getroot()
+    target = '[@Name="Final Release|Win32"]'
+    if root.tag != "VisualStudioProject" or len(root.findall("./Configurations/Configuration" + target)) != 1:
+        raise ValueError("Expected one Final Release|Win32 configuration")
+    units = set()
+    for entry in root.findall("./Files//File"):
+        file = entry.attrib["RelativePath"].replace("\\", "/").removeprefix("./")
+        if Path(file).suffix.lower() not in (".c", ".cpp", ".cxx", ".cc"):
+            continue
+        configs = entry.findall("FileConfiguration" + target)
+        if len(configs) > 1:
+            raise ValueError(f"Duplicate configuration for {file}")
+        flag = configs[0].get("ExcludedFromBuild", "false").lower() if configs else "false"
+        if flag in ("true", "1"):
+            continue
+        if flag not in ("false", "0") or not file.endswith(".cpp") or file not in names or file in units:
+            raise ValueError(f"Unsupported Final Release source {file}")
+        units.add(file)
+    units.discard("_precompile.cpp")
+    if not units:
+        raise ValueError("No Final Release source files")
+    return units | {n for n in names if not n.endswith(".cpp")}
+
+
 def choose_profile(args, dll, source):
     retail = sha256(dll).hexdigest()
     rows = INPUTS["profiles"]
     matched = [name for name, row in rows.items() if row["retail"] == retail]
     if args.candidate is None:
-        if args.feature or args.makefile or args.instantiate_xml:
+        if args.feature or args.makefile or args.vcproj or args.instantiate_xml:
             raise ValueError("Only a new candidate can supply build settings")
         if len(matched) != 1:
             raise ValueError(f"No matching SDK profile for {retail}")
@@ -192,6 +221,8 @@ def generate(args):
     source_names(source)
     profile, row = choose_profile(args, dll, source)
     names = sdk.input_files(source, row)
+    if args.vcproj:
+        names = vcproj_files(source, names)
     reserved = SUPPORT | {"x5_provider.cpp", "x5_mod_services.cpp"}
     collision = {n.lower() for n in names} & {n.lower() for n in reserved}
     if collision:
@@ -246,9 +277,11 @@ if __name__ == "__main__":
     parser.add_argument("--sdk", type=Path, help="custom SDK directory containing the mod's C++ files")
     parser.add_argument("--candidate", help="new profile ID for an unrecognized DLL")
     parser.add_argument("--feature", action="append", default=[], help="candidate preprocessor symbol")
-    parser.add_argument("--makefile", action="store_true", help="select the candidate's Final_Release_OBJS")
+    project = parser.add_mutually_exclusive_group()
+    project.add_argument("--vcproj", action="store_true", help="use Final Release|Win32 from CvGameCoreDLL.vcproj")
+    project.add_argument("--makefile", action="store_true", help="select the candidate's Final_Release_OBJS")
     parser.add_argument("--instantiate-xml", action="store_true", help="instantiate external XML loaders")
     try:
         generate(parser.parse_args())
-    except (OSError, ValueError, KeyError, subprocess.CalledProcessError, zipfile.BadZipFile) as exc:
+    except (OSError, ValueError, KeyError, ET.ParseError, subprocess.CalledProcessError, zipfile.BadZipFile) as exc:
         parser.exit(1, f"Port failed: {exc}\n")
