@@ -21,7 +21,7 @@ class ModPort(unittest.TestCase):
         self.src.mkdir(parents=True)
         for name in ("CvGameCoreDLL.h", "CvGame.cpp", "CvGlobals.cpp"):
             (self.src / name).write_bytes(b"int value;\r\n")
-        self.args = SimpleNamespace(candidate=None, feature=[], instantiate_xml=False, makefile=False,
+        self.args = SimpleNamespace(candidate=None, feature=[], instantiate_xml=False, makefile=False, vcproj=False,
                                     mod=self.mod, bts=self.root, sdk=None, output=self.root / "out")
         self.dll = bytearray(256)
         self.dll[:2] = b"MZ"
@@ -110,6 +110,40 @@ class ModPort(unittest.TestCase):
             sdk.input_files(self.src, row)
         with self.assertRaisesRegex(ValueError, "top-level"):
             port.choose_profile(self.args, self.dll, self.src)
+
+    def test_visual_cpp_release_uses_only_selected_files(self):
+        path = self.src / "CvGameCoreDLL.vcproj"
+        self.assertIn("CvGlobals.cpp", port.source_names(self.src))
+        project = r"""<VisualStudioProject>
+          <Configurations><Configuration Name="Final Release|Win32"/></Configurations>
+          <Files><Filter>
+            <File RelativePath=".\CvGame.cpp"><FileConfiguration Name="Debug|Win32" ExcludedFromBuild="TRUE"/></File>
+            <File RelativePath=".\Unused.cpp"><FileConfiguration Name="Final Release|Win32" ExcludedFromBuild="true"/></File>
+          </Filter></Files>
+        </VisualStudioProject>"""
+        path.write_text(project)
+        names = port.source_names(self.src)
+        self.assertEqual(port.vcproj_files(self.src, names), {"CvGame.cpp", "CvGameCoreDLL.h"})
+        for invalid in ("Absent.cpp", r"sub\CvGame.cpp", "other.c"):
+            path.write_text(project.replace("CvGame.cpp", invalid))
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "Unsupported"):
+                port.vcproj_files(self.src, names)
+        path.write_text(project.replace("Final Release", "Release"))
+        with self.assertRaisesRegex(ValueError, "configuration"):
+            port.vcproj_files(self.src, names)
+
+    def test_readonly_members_use_the_readonly_binding(self):
+        shim = "x2_boost_python.h"
+        header = ("\ttemplate <class M>\n\tclass_& def_readwrite(const char* name, M member) "
+                  "{ m_class.def_readwrite(name, member); return *this; }\n")
+        files = {shim: header, "Info.cpp": 'info.def_readonly("name", &Info::name);'}
+        sdk.bind_readonly(files)
+        self.assertIn(header, files[shim])
+        self.assertEqual(files[shim].count("m_class.def_readwrite("), 1)
+        self.assertIn("m_class.def_readonly(name, member);", files[shim])
+        files[shim] = header.replace("m_class.", "renamed.")
+        with self.assertRaisesRegex(ValueError, "member binding"):
+            sdk.bind_readonly(files)
 
     def test_pinned_stock_archive(self):
         archive = self.root / "stock.zip"

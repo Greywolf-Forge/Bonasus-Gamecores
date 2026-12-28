@@ -414,6 +414,17 @@ def bind_format_buffers(files):
             files[name] = borrow_format_arguments(files[name])
 
 
+def bind_readonly(files):
+    if not any(".def_readonly(" in v for k, v in files.items() if k.endswith(".cpp")):
+        return
+    shim = "x2_boost_python.h"
+    anchor = "\tclass_& def_readwrite(const char* name, M member) { m_class.def_readwrite(name, member); return *this; }"
+    require(files[shim].count(anchor), 1, "Python member binding")
+    readonly = ("\ttemplate <class M>\n"
+                "\tclass_& def_readonly(const char* name, M member) { m_class.def_readonly(name, member); return *this; }")
+    files[shim] = files[shim].replace(anchor, anchor + "\n" + readonly)
+
+
 def bind_sdk(files, base, reference, port, retail):
     bind_format_buffers(files)
     bind_keyboard(files)
@@ -434,11 +445,7 @@ def bind_sdk(files, base, reference, port, retail):
             files[name] = adapt.info_receivers(files[name], files["CvInfos.cpp"])
         if name.endswith(".cpp") and "BOOST_PYTHON_MEMBER_FUNCTION_OVERLOADS" in files[name]:
             files[name] = adapt.default_overloads(files[name], files)
-    if any(".def_readonly(" in v for k, v in files.items() if k.endswith(".cpp")):
-        shim = "x2_boost_python.h"
-        line, = re.findall(r"^\tclass_& def_readwrite\([^\n]+", files[shim], re.M)
-        files[shim] = files[shim].replace(line, line + "\n\ttemplate <class M>\n" +
-                                         line.replace("def_readwrite", "def_readonly"))
+    bind_readonly(files)
     known = set(re.findall(r"X3_SDK_INT_ENUM_TYPE\((\w+)\)", files[header]))
     for name in sorted(enums - known):
         files["CvEnums.h"] = re.sub(r"^enum " + name + r"\b(?!\s*:)", r"\g<0> : int", files["CvEnums.h"], flags=re.M)
