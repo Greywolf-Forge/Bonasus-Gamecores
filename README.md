@@ -41,10 +41,10 @@ BUG 4.4 on its own uses the BTS GameCore. If you have BUG with BULL, choose BULL
 
 | GameCore | Linux x64 | Windows x64 (experimental) | Źródła x64 / x64 sources |
 | --- | --- | --- | --- |
-| BTS 3.19 · BUG 4.4 | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/bts319-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/bts319-windows-amd64.zip) | — |
+| BTS 3.19 · BUG 4.4 | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/bts319-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/bts319-windows-amd64.zip) | [ZIP](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/bts319-source.zip) |
 | BULL 1.2 · build 182 | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/bull182-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/bull182-windows-amd64.zip) | [ZIP](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/bull182-source.zip) |
 
-[SHA256SUMS · gc-1](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/SHA256SUMS)
+[SHA256SUMS · gc-1](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/SHA256SUMS) · [SHA-256 · bts319-source.zip](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-1/bts319-source.zip.sha256)
 
 ## Profile / Profiles
 
