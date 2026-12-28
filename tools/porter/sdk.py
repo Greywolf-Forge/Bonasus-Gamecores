@@ -414,6 +414,15 @@ def bind_format_buffers(files):
             files[name] = borrow_format_arguments(files[name])
 
 
+def bind_enum_types(source, types):
+    if re.search(r"(?m)^[ \t]*enum[ \t]+DllExport\b", source) and '#include "x2_win32_compat.h"' not in source:
+        source = '#include "x2_win32_compat.h"\n#line 1\n' + source
+    for name in sorted(types):
+        declaration = r"^[ \t]*enum[ \t]+(?:DllExport[ \t]+)?" + re.escape(name) + r"\b(?!\s*:)"
+        source = re.sub(declaration, r"\g<0> : int", source, flags=re.M)
+    return source
+
+
 def bind_readonly(files):
     if not any(".def_readonly(" in v for k, v in files.items() if k.endswith(".cpp")):
         return
@@ -447,8 +456,8 @@ def bind_sdk(files, base, reference, port, retail):
             files[name] = adapt.default_overloads(files[name], files)
     bind_readonly(files)
     known = set(re.findall(r"X3_SDK_INT_ENUM_TYPE\((\w+)\)", files[header]))
+    files["CvEnums.h"] = bind_enum_types(files["CvEnums.h"], enums - known)
     for name in sorted(enums - known):
-        files["CvEnums.h"] = re.sub(r"^enum " + name + r"\b(?!\s*:)", r"\g<0> : int", files["CvEnums.h"], flags=re.M)
         files[header] += "X3_SDK_INT_ENUM_TYPE(" + name + ")\n"
     files[bindings] = files[bindings].replace("python::enum_<", "x3bp::enum_<")
     city = "CyCityInterface1.cpp"

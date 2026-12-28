@@ -132,6 +132,14 @@ class ModPort(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "configuration"):
             port.vcproj_files(self.src, names)
 
+    def test_exported_enums_also_compile_outside_the_main_header(self):
+        raw = "enum DllExport Extra { NO_EXTRA = -1 };\nenum Keep : int { YES };\n"
+        result = sdk.bind_enum_types(raw, {"Extra", "Keep"})
+        self.assertIn('#include "x2_win32_compat.h"', result)
+        self.assertIn("enum DllExport Extra : int", result)
+        self.assertEqual(sdk.bind_enum_types(result, {"Extra", "Keep"}), result)
+        self.assertEqual(sdk.bind_enum_types("enum A { X };", {"A"}), "enum A : int { X };")
+
     def test_readonly_members_use_the_readonly_binding(self):
         shim = "x2_boost_python.h"
         header = ("\ttemplate <class M>\n\tclass_& def_readwrite(const char* name, M member) "
