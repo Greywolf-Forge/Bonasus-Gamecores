@@ -4,10 +4,10 @@
 
 **PL** · GameCore dla wersji 1.18.4 (DoC).
 
-Przy ręcznej instalacji skopiuj `libCvGameCoreDLL.so` lub `X5GameCore.dll` do `Assets` tego moda. Zachowaj oryginalny plik `CvGameCoreDLL.dll`. [Jak zbudować bibliotekę](../../../SDK/Build.md#polski)
+Przy ręcznej instalacji skopiuj `libCvGameCoreDLL.so` lub `X5GameCore.dll` do `Assets` tego moda. Zachowaj oryginalny plik `CvGameCoreDLL.dll`. [Jak zbudować bibliotekę](../../../SDK/Build.md#polski) · [Porter SDK](../../../SDK/Porter.md#polski)
 
 **EN** · GameCore for version 1.18.4 (DoC).
 
-For a manual install, copy `libCvGameCoreDLL.so` or `X5GameCore.dll` into the mod’s `Assets` folder. Keep the original `CvGameCoreDLL.dll`. [Build from source](../../../SDK/Build.md#english)
+For a manual install, copy `libCvGameCoreDLL.so` or `X5GameCore.dll` into the mod’s `Assets` folder. Keep the original `CvGameCoreDLL.dll`. [Build from source](../../../SDK/Build.md#english) · [SDK porter](../../../SDK/Porter.md#english)
 
 `doc328824c5` · ABI 1 · [gc-2](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-2) · [SHA256SUMS](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-2/SHA256SUMS)

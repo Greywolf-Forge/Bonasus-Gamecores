@@ -12,7 +12,7 @@ Przy ręcznej instalacji wybierz swój system w wierszu z wersją gry lub moda. 
 
 Sam BUG 4.4 korzysta z GameCore BTS. Dla BUG z BULL wybierz bibliotekę BULL. Do Realism Invictus wybierz bibliotekę dla swojej wersji (3.81 lub 4.0).
 
-[Dla autorów modów](SDK/#polski) · [Budowanie ze źródeł](SDK/Build.md#polski) · [Pakiety i aktualizacje](SDK/Packages.md#polski) · [ABI](ABI/)
+[Dla autorów modów](SDK/#polski) · [Porter SDK](SDK/Porter.md#polski) · [Budowanie ze źródeł](SDK/Build.md#polski) · [Pakiety i aktualizacje](SDK/Packages.md#polski) · [ABI](ABI/)
 
 ## English
 
@@ -24,7 +24,7 @@ For a manual install, pick your system in the row for your game or mod version. 
 
 BUG 4.4 on its own uses the BTS GameCore. If you have BUG with BULL, choose BULL. For Realism Invictus, match your version (3.81 or 4.0).
 
-[For mod authors](SDK/#english) · [Build from source](SDK/Build.md#english) · [Packages and updates](SDK/Packages.md#english) · [ABI](ABI/)
+[For mod authors](SDK/#english) · [SDK porter](SDK/Porter.md#english) · [Build from source](SDK/Build.md#english) · [Packages and updates](SDK/Packages.md#english) · [ABI](ABI/)
 
 ## [gc-2](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-2)
 
