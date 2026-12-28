@@ -6,7 +6,7 @@
 
 Zacznij od paczki źródłowej właściwego profilu i wydania. Po rozpakowaniu wskaż katalog z plikiem `sources.json` i podkatalogami `linux` oraz `windows`. Sprawdź dołączone informacje o autorach i licencjach. [Skrypt](../tools/build.py) korzysta z przygotowanych źródeł x64. Oryginalny mod z DLL dla Windows 32-bit wymaga wcześniej przeniesienia kodu i sprawdzenia [adaptera](../ABI/).
 
-Obie biblioteki budujemy na Linuksie x64. Do uruchomienia skryptu wystarczy Python 3.10 lub nowszy. Do kompilacji potrzebne są GCC, nagłówki pybind11 i pakiet programistyczny CPython dla docelowego systemu. Użyliśmy GCC 15.3, pybind11 3.0.4 i CPython 3.14.8. Dla Windows potrzebujesz MinGW-w64 i plików z pakietu CPython x64 NuGet. Szczegóły ścieżek znajdziesz [poniżej](#inputs).
+Obie biblioteki budujemy na Linuksie x64. Do uruchomienia skryptu wystarczy Python 3.10 lub nowszy. Do kompilacji potrzebne są GCC, nagłówki pybind11 i pakiet programistyczny CPython dla docelowego systemu. Użyliśmy GCC 15.3, pybind11 3.0.4 i CPython 3.14.8. Dla Windows potrzebujesz MinGW-w64 i plików z pakietu CPython x64 NuGet. Ustaw `PY_WINDOWS` na katalog `tools` wewnątrz rozpakowanego pakietu. Szczegóły ścieżek znajdziesz [poniżej](#inputs).
 
 Jeśli profil używa Boost.Thread, na Linuksie potrzebny jest również program `ar` z GNU binutils. Skrypt tworzy archiwum z dołączonych źródeł.
 
@@ -16,7 +16,7 @@ Polecenia tworzą osobne katalogi wynikowe. W razie błędu zajrzyj do pliku `.c
 
 Start with the source bundle for your profile and release. Extract it and point the builder at the folder containing `sources.json`, `linux` and `windows`. Check the author and licence notices in the bundle. [The builder](../tools/build.py) takes prepared x64 sources. Starting from a mod with a 32-bit Windows DLL requires porting its code and checking the [adapter](../ABI/) first.
 
-We build both targets on Linux x64. The script runs on Python 3.10 or later. Compiling a GameCore requires GCC, pybind11 headers and the CPython development files for the target. We used GCC 15.3, pybind11 3.0.4 and CPython 3.14.8. For Windows you need MinGW-w64 and the development files from the x64 CPython NuGet package. See [inputs](#inputs) for the expected paths.
+We build both targets on Linux x64. The script runs on Python 3.10 or later. Compiling a GameCore requires GCC, pybind11 headers and the CPython development files for the target. We used GCC 15.3, pybind11 3.0.4 and CPython 3.14.8. For Windows you need MinGW-w64 and the development files from the x64 CPython NuGet package. Set `PY_WINDOWS` to the `tools` folder inside the extracted package. See [inputs](#inputs) for the expected paths.
 
 For profiles using Boost.Thread, Linux builds also need `ar` from GNU binutils. The script builds a static archive from the supplied sources.
 

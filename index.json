@@ -73,7 +73,24 @@
       ],
       "credits": "Firaxis Games / 2K, A New Dawn contributors, Ramsey Kant (ByteBuffer), Boost",
       "license": "See Notices/ in each package",
-      "packages": []
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-2",
+          "library_sha256": "e9eb3a8090c6e55496d1b7c409e58c52ce0690bc40e94d9121db1aba4d562492",
+          "sha256": "23861adc7f77b900f7b00e07684a698fa022a3fad125bf1771303bb8ea6a8a8b",
+          "size": 4627574
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-2",
+          "library_sha256": "7b7e54eca872090419dcc4b4636e77205854a817defa2e155590e3e0992057e0",
+          "sha256": "d6e942a9792fa467cfa9d30698ad8e5f391eb141c1a322b544830e561486ddc1",
+          "size": 4132473
+        }
+      ]
     },
     {
       "id": "doc328824c5",
@@ -86,7 +103,24 @@
       ],
       "credits": "Firaxis Games / 2K, Daniel Günther (MIT for his contributions)",
       "license": "See Notices/ in each package",
-      "packages": []
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-2",
+          "library_sha256": "05043c9b2f41fd472247d712709e4b43af2a609c610733ce850e671e240dfb1b",
+          "sha256": "9aa754ae8aa22a64de2d4abb274d055e640a12b075ba9e02c093d46c95c7e791",
+          "size": 3472655
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-2",
+          "library_sha256": "2838adbc5386a899c8906b1de075a840802e3d6b950a989edf7492e3adeb633b",
+          "sha256": "0d73972e743e303fee8f933dc275020b407705c34eee8a05418d11ac88167197",
+          "size": 3014977
+        }
+      ]
     },
     {
       "id": "ri5563",
@@ -99,7 +133,24 @@
       ],
       "credits": "Firaxis Games / 2K, Realism Invictus team",
       "license": "See Notices/ in each package",
-      "packages": []
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-2",
+          "library_sha256": "62d62e685335306413bf4ae841b668f2632fada5fe92329896269b9e0ba1d9e0",
+          "sha256": "6ca48e812714ec3fea4787428e34139c7e1c94ad1c3e1c51354c231f66dd7406",
+          "size": 3779250
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-2",
+          "library_sha256": "05f4f503cc6c2fbd0986a7d01d1f03a379074c9e6cedcee75a9263cb8b6f0b43",
+          "sha256": "72fb8999681188f76f15aeb5b33fa8b501a9ff8531f0a9544cc1bb373921faac",
+          "size": 3284730
+        }
+      ]
     },
     {
       "id": "ri5681",
@@ -112,7 +163,24 @@
       ],
       "credits": "Firaxis Games / 2K, Realism Invictus team",
       "license": "See Notices/ in each package",
-      "packages": []
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-2",
+          "library_sha256": "8bdea012a2272024ef78baa93466a86e686dd133cc69b16474b69f243b7847a1",
+          "sha256": "2df0cbfe6f68a88acd0543c872f84713481b40455acf6d30b1ab8c42736aeccc",
+          "size": 4060893
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-2",
+          "library_sha256": "4d15c1c134c55e5afc78db357483e2b340c7099bbacc7fdffa2a9d4135bfb604",
+          "sha256": "0bda58f5923b33f758e739ba5b634ef629f712ccf7c0c4dd19c0540bd765c1af",
+          "size": 3550802
+        }
+      ]
     }
   ]
 }
