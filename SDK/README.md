@@ -1,6 +1,6 @@
 # GameCore for your mod
 
-[Polski](#polski) · [English](#english) · [Budowanie / Building](Build.md) · [Pakowanie / Packaging](Packages.md)
+[Polski](#polski) · [English](#english) · [Porter SDK / SDK porter](Porter.md) · [Budowanie / Building](Build.md) · [Pakowanie / Packaging](Packages.md)
 
 ## Polski
 
@@ -24,6 +24,8 @@ Windows PowerShell
 ```powershell
 (Get-FileHash -Algorithm SHA256 -LiteralPath '.\Assets\CvGameCoreDLL.dll').Hash
 ```
+
+Masz źródła C++ i oryginalną DLL swojego moda? [Przygotuj kod x64 porterem](Porter.md#polski).
 
 ### Jak zgłosić nową wersję?
 
@@ -67,6 +69,8 @@ Windows PowerShell
 ```powershell
 (Get-FileHash -Algorithm SHA256 -LiteralPath '.\Assets\CvGameCoreDLL.dll').Hash
 ```
+
+Have your mod’s C++ sources and original DLL? [Prepare x64 sources with the porter](Porter.md#english).
 
 ### How do I request support for a version?
 
