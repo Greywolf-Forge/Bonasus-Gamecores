@@ -89,6 +89,22 @@
           "library_sha256": "7b7e54eca872090419dcc4b4636e77205854a817defa2e155590e3e0992057e0",
           "sha256": "d6e942a9792fa467cfa9d30698ad8e5f391eb141c1a322b544830e561486ddc1",
           "size": 4132473
+        },
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-3",
+          "library_sha256": "9ad4ef36348fa3ca4ae1858ebaf9a3266849ac8f8c5f2b744895c4866c24a317",
+          "sha256": "728a54ac5d806e5654de7c42e4aa267e537dd3456df27b0d99e4cf24c323d113",
+          "size": 4627593
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-3",
+          "library_sha256": "80810eeb3499c89f12a9fee045ccf2e2ae8a24bccf944a479fde65ae4a502af5",
+          "sha256": "abaa1a688e83b3068cdf3181c0f2d39c56b12b88e503af020238c9f75d888be1",
+          "size": 4132497
         }
       ]
     },

@@ -26,11 +26,18 @@ BUG 4.4 on its own uses the BTS GameCore. If you have BUG with BULL, choose BULL
 
 [For mod authors](SDK/#english) · [SDK porter](SDK/Porter.md#english) · [Build from source](SDK/Build.md#english) · [Packages and updates](SDK/Packages.md#english) · [ABI](ABI/)
 
+## [gc-3](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-3)
+
+| GameCore | Linux x64 | Windows x64 (experimental) | Źródła x64 / x64 sources |
+| --- | --- | --- | --- |
+| Rise of Mankind — A New Dawn r1091 | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-3/and1091-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-3/and1091-windows-amd64.zip) | [ZIP](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-3/and1091-source.zip) |
+
+[SHA256SUMS · gc-3](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-3/SHA256SUMS) · [gc-2 dla starszych wersji Bonasusa / for older Bonasus versions](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-2)
+
 ## [gc-2](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-2)
 
 | GameCore | Linux x64 | Windows x64 (experimental) | Źródła x64 / x64 sources |
 | --- | --- | --- | --- |
-| Rise of Mankind — A New Dawn r1091 | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-2/and1091-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-2/and1091-windows-amd64.zip) | [ZIP](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-2/and1091-source.zip) |
 | RFC Dawn of Civilization 1.18.4 | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-2/doc328824c5-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-2/doc328824c5-windows-amd64.zip) | [ZIP](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-2/doc328824c5-source.zip) |
 | Realism Invictus 3.81 · r5563 | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-2/ri5563-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-2/ri5563-windows-amd64.zip) | [ZIP](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-2/ri5563-source.zip) |
 | Realism Invictus 4.0 · r5681 | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-2/ri5681-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-2/ri5681-windows-amd64.zip) | [ZIP](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-2/ri5681-source.zip) |
