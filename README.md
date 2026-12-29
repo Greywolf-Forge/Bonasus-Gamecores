@@ -12,6 +12,8 @@ Przy ręcznej instalacji wybierz swój system w wierszu z wersją gry lub moda. 
 
 Sam BUG 4.4 korzysta z GameCore BTS. Dla BUG z BULL wybierz bibliotekę BULL. Do Realism Invictus wybierz bibliotekę dla swojej wersji (3.81 lub 4.0).
 
+Dla [Chronicles of Mankind 1.3.4](Mods/Chronicles-of-Mankind/1.3.4/) na Linuksie przygotuj osobny katalog z plików 1.3.3 i źródeł Nexusa. Wersję reguł wskazuje plik `BonasusGameCore.source`.
+
 [Dla autorów modów](SDK/#polski) · [Porter SDK](SDK/Porter.md#polski) · [Budowanie ze źródeł](SDK/Build.md#polski) · [Pakiety i aktualizacje](SDK/Packages.md#polski) · [ABI](ABI/)
 
 ## English
@@ -24,7 +26,18 @@ For a manual install, pick your system in the row for your game or mod version. 
 
 BUG 4.4 on its own uses the BTS GameCore. If you have BUG with BULL, choose BULL. For Realism Invictus, match your version (3.81 or 4.0).
 
+For [Chronicles of Mankind 1.3.4](Mods/Chronicles-of-Mankind/1.3.4/) on Linux, prepare a separate folder from your 1.3.3 media and Nexus’s sources. The `BonasusGameCore.source` file identifies the rules.
+
 [For mod authors](SDK/#english) · [SDK porter](SDK/Porter.md#english) · [Build from source](SDK/Build.md#english) · [Packages and updates](SDK/Packages.md#english) · [ABI](ABI/)
+
+## [gc-4](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-4)
+
+| GameCore | Linux x64 | Windows x64 (experimental) | Źródła x64 / x64 sources |
+| --- | --- | --- | --- |
+| Rise of Mankind — A New Dawn r1091 / r1093 | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-4/and1091-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-4/and1091-windows-amd64.zip) | [ZIP](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-4/and1091-source.zip) |
+| [Chronicles of Mankind 1.3.4](Mods/Chronicles-of-Mankind/1.3.4/) | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-4/com134-linux-amd64.zip) | — | [Źródła / Sources](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-4/com134-source.zip) |
+
+[SHA256SUMS · gc-4](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-4/SHA256SUMS) · [gc-2 dla starszych wersji Bonasusa / for older Bonasus versions](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-2)
 
 ## [gc-3](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-3)
 
@@ -59,6 +72,7 @@ BUG 4.4 on its own uses the BTS GameCore. If you have BUG with BULL, choose BULL
 - [BUG 4.4](Mods/BUG/4.4/)
 - [BULL 1.2 · build 182](Mods/BULL/1.2-b182/)
 - [Rise of Mankind — A New Dawn r1091](Mods/RoM-AND/r1091/)
+- [Chronicles of Mankind 1.3.4 · Linux](Mods/Chronicles-of-Mankind/1.3.4/)
 - [RFC Dawn of Civilization 1.18.4](Mods/Dawn-of-Civilization/1.18.4/)
 - [Realism Invictus 3.81 · r5563](Mods/Realism-Invictus/3.81-r5563/)
 - [Realism Invictus 4.0 · r5681](Mods/Realism-Invictus/4.0-r5681/)

@@ -105,6 +105,22 @@
           "library_sha256": "80810eeb3499c89f12a9fee045ccf2e2ae8a24bccf944a479fde65ae4a502af5",
           "sha256": "abaa1a688e83b3068cdf3181c0f2d39c56b12b88e503af020238c9f75d888be1",
           "size": 4132497
+        },
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-4",
+          "library_sha256": "e71a7af4e384d6f1a096d002e9698f81c69252168bd5f7c5a61ee1a210020679",
+          "sha256": "a16d2aa9d09b174fe99b38e8bcdbc5090b2afc9a69ed9d3ee133be1e518914b3",
+          "size": 4627602
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-4",
+          "library_sha256": "76fb01c8c96885f17137bc8949b122d6366627bff738954b4a6f15bf419594db",
+          "sha256": "f1a7ad489e04f1ab018a5bca7706c104b2f962eb0021c5d2caa4e414bec495ac",
+          "size": 4132491
         }
       ]
     },
@@ -195,6 +211,28 @@
           "library_sha256": "4d15c1c134c55e5afc78db357483e2b340c7099bbacc7fdffa2a9d4135bfb604",
           "sha256": "0bda58f5923b33f758e739ba5b634ef629f712ccf7c0c4dd19c0540bd765c1af",
           "size": 3550802
+        }
+      ]
+    },
+    {
+      "id": "com134",
+      "name": "Chronicles of Mankind",
+      "version": "1.3.4",
+      "sdk": "CoM e19307a16707, source receipt",
+      "abi": 1,
+      "original_dll_sha256": [
+        "e4be29cb17c3105b6e227c7f9b80d22384599d87556e605f3d0bd1108360c3e7"
+      ],
+      "credits": "Nexus, Firaxis Games / 2K, BetterBTS, A New Dawn, RevDCM and Bonasus contributors",
+      "license": "See Notices/ in each package",
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-4",
+          "library_sha256": "0b9274498bbb47e75d3ac71b15482d476a50b328b894ab97e24682707f5de2bc",
+          "sha256": "761c0d22ec96980b5c583730167d40ae5e00620d916baa807dee8c3a35dd11ed",
+          "size": 4831184
         }
       ]
     }

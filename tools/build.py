@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: MIT
-"""Compile a GameCore source bundle on Linux with GCC or MinGW-w64."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
@@ -89,8 +88,8 @@ def build(args):
         if cfg.get("local_allocator"):
             flags.append("-fno-sized-deallocation")
 
-    # A .gch beside the SDK header would also be picked up by translation
-    # units that include it directly and opted out of precompilation.
+
+
     pch = work / "pch.h"
 
     def compile_one(name):
@@ -124,7 +123,7 @@ def build(args):
         objects = list(pool.map(compile_one, cfg["units"]))
     name = "X5GameCore.dll" if windows else "libCvGameCoreDLL.so"
     if windows:
-        # Do not let the linker's output path determine the preferred image base.
+
         link = ["-Wl,--no-insert-timestamp,--export-all-symbols,--disable-auto-image-base"]
         libs = [py / "libs/python314.lib", "-lpsapi"]
         if args.mingw_lib:
@@ -140,7 +139,7 @@ def build(args):
         else:
             libs.append("-pthread")
         if cfg.get("lto"):
-            # Keep only dependencies used by the final optimized image.
+
             link.extend(["-fPIC", f"-O{level}", "-g", f"-flto={min(args.jobs, 4)}", "-Wl,--as-needed"])
         if cfg.get("lto") or cfg.get("local_allocator"):
             link.append("-Wl,-Bsymbolic-functions")
@@ -155,7 +154,7 @@ def build(args):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Compile a GameCore source bundle on Linux with GCC or MinGW-w64.")
     parser.add_argument("source", type=Path)
     parser.add_argument("system", choices=("linux", "windows"))
     parser.add_argument("output", type=Path, help="new directory for build products")

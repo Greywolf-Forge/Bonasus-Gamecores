@@ -8,7 +8,8 @@
 
 Otwórz folder wydanej wersji moda. Sprawdź, czy w `Assets` jest plik `CvGameCoreDLL.dll`.
 
-- **Nie ma pliku.** Mod korzysta z GameCore BTS 3.19. Tak działa [BUG 4.4](../Mods/BUG/4.4/). Nadal warto sprawdzić skrypty Pythona, XML, interfejs i zapis gry.
+- **Jest plik `BonasusGameCore.source`, brak DLL.** Postępuj zgodnie z instrukcją dla [CoM](../Mods/Chronicles-of-Mankind/1.3.4/).
+- **Nie ma żadnego z tych plików.** Mod korzysta z GameCore BTS 3.19. Tak działa [BUG 4.4](../Mods/BUG/4.4/). Nadal warto sprawdzić skrypty Pythona, XML, interfejs i zapis gry.
 - **Plik jest.** Sprawdź jego SHA-256. [BULL 1.2](../Mods/BULL/1.2-b182/) i sam BUG mogą znajdować się w tak samo nazwanym folderze. To zawartość DLL pozwala dobrać właściwy GameCore.
 
 Zostaw oryginalną DLL na miejscu. W katalogu moda uruchom jedno z poniższych poleceń.
@@ -53,7 +54,8 @@ Przed wklejeniem fragmentu logu usuń prywatne ścieżki.
 
 Open the folder of the mod version you released. Look for `Assets/CvGameCoreDLL.dll`.
 
-- **No DLL.** Your mod uses the BTS 3.19 GameCore, just like [BUG 4.4](../Mods/BUG/4.4/). Test your Python scripts, XML, interface and saved games as well.
+- **Source receipt only.** If the folder contains `BonasusGameCore.source` and no DLL, follow the [CoM instructions](../Mods/Chronicles-of-Mankind/1.3.4/).
+- **Neither file.** Your mod uses the BTS 3.19 GameCore, just like [BUG 4.4](../Mods/BUG/4.4/). Test your Python scripts, XML, interface and saved games as well.
 - **DLL present.** Check its SHA-256. [BULL 1.2](../Mods/BULL/1.2-b182/) and standalone BUG can use the same folder name. The contents of the DLL tell Bonasus which GameCore to use.
 
 Leave the original DLL in place. Run one of these commands from the mod folder.

@@ -156,7 +156,7 @@ def build(index, release, source, out):
             directory = source / (system + "-amd64") / profile["id"]
             if directory.is_dir():
                 item = pack(profile, system, release, directory, out)
-                # A signature belongs to the reviewed index entry, outside the ZIP.
+
                 if not any(item == {k: v for k, v in old.items() if k != "signature"}
                            for old in profile["packages"]):
                     profile["packages"].append(item)

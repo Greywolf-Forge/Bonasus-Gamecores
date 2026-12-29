@@ -6,7 +6,9 @@
 
 ### Jak Bonasus wybiera bibliotekę?
 
-Bonasus sprawdza sumę SHA-256 oryginalnego pliku `Assets/CvGameCoreDLL.dll`. Gdy mod nie ma własnej DLL, używa reguł BTS. Dlatego sam BUG 4.4 i BUG z BULL mogą mieć identyczną nazwę katalogu i wymagać różnych bibliotek. Dwie wersje Realism Invictus mają osobne profile.
+Bonasus sprawdza sumę SHA-256 oryginalnego pliku `Assets/CvGameCoreDLL.dll`. Gdy mod nie ma własnej DLL ani pliku wersji reguł, używa reguł BTS. Dlatego sam BUG 4.4 i BUG z BULL mogą mieć identyczną nazwę katalogu i wymagać różnych bibliotek. Dwie wersje Realism Invictus mają osobne profile.
+
+Dla [Chronicles of Mankind 1.3.4](../Mods/Chronicles-of-Mankind/1.3.4/) instalator zapisuje wersję źródeł w `Assets/BonasusGameCore.source`. W polu `original_dll_sha256` indeksu v1 ten profil przechowuje identyfikator reguł. Jest to SHA-256 ciągu ASCII `bonasus.gamecore.source.v1`, pojedynczego bajtu zero i zawartości tego pliku, w podanej kolejności. Jeśli w tym samym katalogu znajduje się oryginalna DLL, ma ona pierwszeństwo.
 
 Każdy profil w [indeksie](../index.json) opisuje wersję moda, rewizję SDK, obsługiwane oryginalne DLL i wersję [ABI](../ABI/). Pakiet określa system, architekturę, tag wydania, rozmiar ZIP-a i dwie sumy SHA-256. Jedna dotyczy całego archiwum, druga samej biblioteki. Bonasus musi mieć zgodny adapter i rozpoznawać bibliotekę po sumie zapisanej w hoście lub na podstawie podpisanego zatwierdzenia aktualizacji. Dopisanie adresu do indeksu nie daje silnikowi obsługi nowego SDK.
 
@@ -43,7 +45,9 @@ input/
 
 ### How does Bonasus pick a library?
 
-Bonasus checks the SHA-256 of the original `Assets/CvGameCoreDLL.dll`. A mod without a DLL uses the BTS rules. This is why standalone BUG 4.4 and BUG with BULL can use the same folder name and need different libraries. The two versions of Realism Invictus have separate profiles.
+Bonasus checks the SHA-256 of the original `Assets/CvGameCoreDLL.dll`. A mod with neither a DLL nor a source receipt uses the BTS rules. This is why standalone BUG 4.4 and BUG with BULL can use the same folder name and need different libraries. The two versions of Realism Invictus have separate profiles.
+
+The [Chronicles of Mankind 1.3.4](../Mods/Chronicles-of-Mankind/1.3.4/) installer writes a source receipt to `Assets/BonasusGameCore.source`. For this profile the v1 index stores a rules identifier in `original_dll_sha256`. Compute SHA-256 over the ASCII string `bonasus.gamecore.source.v1`, one zero byte and the receipt contents, in that order. An original DLL in the same folder takes precedence.
 
 Each [index](../index.json) profile lists the mod version, SDK revision, known original DLLs and [ABI](../ABI/) version. Each package lists its OS, architecture, release tag, ZIP size and two SHA-256 digests. One covers the archive, the other the library itself. Bonasus requires a matching adapter and a library digest pinned in the host or covered by a signed update approval. Adding a package to the index alone cannot enable a new SDK.
 

@@ -4,7 +4,7 @@
 
 ## Polski
 
-Zacznij od paczki źródłowej właściwego profilu i wydania. Po rozpakowaniu wskaż katalog z plikiem `sources.json` i podkatalogami `linux` oraz `windows`. Sprawdź dołączone informacje o autorach i licencjach. [Skrypt](../tools/build.py) korzysta z przygotowanych źródeł x64. Oryginalny mod z DLL dla Windows 32-bit wymaga wcześniej [przeniesienia kodu](../SDK/Porter.md#polski) i sprawdzenia [adaptera](../ABI/).
+Zacznij od paczki źródłowej właściwego profilu i wydania. Po rozpakowaniu wskaż katalog z plikiem `sources.json`. Podkatalogi `linux` i `windows` odpowiadają dostępnym platformom. Paczka CoM 1.3.4 zawiera tylko wariant dla Linuksa i narzędzie `tools/stage-source-mod.py` do przygotowania danych moda. Sprawdź dołączone informacje o autorach i licencjach. [Skrypt](../tools/build.py) korzysta z przygotowanych źródeł x64. Oryginalny mod z DLL dla Windows 32-bit wymaga wcześniej [przeniesienia kodu](../SDK/Porter.md#polski) i sprawdzenia [adaptera](../ABI/).
 
 Obie biblioteki budujemy na Linuksie x64. Do uruchomienia skryptu wystarczy Python 3.10 lub nowszy. Do kompilacji potrzebne są GCC, nagłówki pybind11 i pakiet programistyczny CPython dla docelowego systemu. Użyliśmy GCC 15.3, pybind11 3.0.4 i CPython 3.14.8. Dla Windows potrzebujesz MinGW-w64 i plików z pakietu CPython x64 NuGet. Ustaw `PY_WINDOWS` na katalog `tools` wewnątrz rozpakowanego pakietu. Szczegóły ścieżek znajdziesz [poniżej](#inputs). Jeśli Twój MinGW-w64 korzysta z MCF i linker nie znajduje `-lmcfgthread`, dodaj do polecenia dla Windows `--mingw-lib KATALOG`. Wskaż katalog zawierający `libmcfgthread.dll.a` lub `libmcfgthread.a`.
 
@@ -16,7 +16,7 @@ Polecenia tworzą osobne katalogi wynikowe. W razie błędu zajrzyj do pliku `.c
 
 ## English
 
-Start with the source bundle for your profile and release. Extract it and point the builder at the folder containing `sources.json`, `linux` and `windows`. Check the author and licence notices in the bundle. [The builder](../tools/build.py) takes prepared x64 sources. Starting from a mod with a 32-bit Windows DLL requires [porting its code](../SDK/Porter.md#english) and checking the [adapter](../ABI/) first.
+Start with the source bundle for your profile and release. Extract it and point the builder at the folder containing `sources.json`. Each supported target has a `linux` or `windows` subdirectory. CoM 1.3.4 includes only the Linux target and a tool to prepare the mod folder, `tools/stage-source-mod.py`. Check the author and licence notices in the bundle. [The builder](../tools/build.py) takes prepared x64 sources. Starting from a mod with a 32-bit Windows DLL requires [porting its code](../SDK/Porter.md#english) and checking the [adapter](../ABI/) first.
 
 We build both targets on Linux x64. The script runs on Python 3.10 or later. Compiling a GameCore requires GCC, pybind11 headers and the CPython development files for the target. We used GCC 15.3, pybind11 3.0.4 and CPython 3.14.8. For Windows you need MinGW-w64 and the development files from the x64 CPython NuGet package. Set `PY_WINDOWS` to the `tools` folder inside the extracted package. See [inputs](#inputs) for the expected paths. If your MinGW-w64 uses MCF and the linker cannot find `-lmcfgthread`, add `--mingw-lib DIR` to the Windows command. Use the directory containing `libmcfgthread.dll.a` or `libmcfgthread.a`.
 
