@@ -111,6 +111,31 @@ class ModPort(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "top-level"):
             port.choose_profile(self.args, self.dll, self.src)
 
+    def test_known_project_checks_both_source_and_project(self):
+        project = self.src / "CvGameCoreDLL.vcproj"
+        def write(items):
+            project.write_text('<VisualStudioProject Name="CvGameCoreDLL"><Files>' + items +
+                               '</Files></VisualStudioProject>')
+            return dict(sdk=adapt.source_digest(self.src, (".cpp", ".h", ".inl")),
+                        vcproj=sdk.digest(project))
+        unit = '<File RelativePath=".\\CvGame.cpp"/>'
+        spec = write(unit)
+        self.assertEqual(sdk.input_files(self.src, spec), {"CvGameCoreDLL.h", "CvGame.cpp"})
+        write('<File RelativePath="CvGlobals.cpp"/>')
+        with self.assertRaisesRegex(ValueError, r"Visual C\+\+ project"):
+            sdk.input_files(self.src, spec)
+        for invalid in [unit + unit, '<File RelativePath="missing.cpp"/>',
+                        '<File RelativePath="sub\\CvGame.cpp"/>', '<File RelativePath="CvGame.cpp">'
+                        '<FileConfiguration ExcludedFromBuild="true"/></File>']:
+            with self.subTest(files=invalid), self.assertRaisesRegex(ValueError, "translation unit"):
+                sdk.input_files(self.src, write(invalid))
+
+    def test_player_map_preserves_initialized_entries(self):
+        source = "int settlersMaps[2][1][1] = {{{3}},{{5}}};\nint unrelated[2][1][1] = {};"
+        expected = source.replace("settlersMaps[2]", "settlersMaps[MAX_PLAYERS]")
+        self.assertEqual(adapt.adapt_source("Test.cpp", source), expected)
+        self.assertEqual(adapt.adapt_source("Test.cpp", expected), expected)
+
     def test_visual_cpp_release_uses_only_selected_files(self):
         path = self.src / "CvGameCoreDLL.vcproj"
         self.assertIn("CvGlobals.cpp", port.source_names(self.src))

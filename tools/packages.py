@@ -135,21 +135,50 @@ def verify(profile, entry, folder):
         require(sha(image) == entry["library_sha256"], f"Wrong library in {path.name}")
 
 
+def require_pair(profile, systems):
+    missing = LIBRARIES.keys() - set(systems)
+    if systems and missing:
+        raise ValueError(f"{profile['id']} needs both platforms, missing {', '.join(sorted(missing))}")
+
+
 def check(index, release, folder):
     validate(index)
     wanted = set()
+    sources = {}
     for profile in index["profiles"]:
+        systems = {entry["os"] for entry in profile["packages"] if entry["release"] == release}
+        require_pair(profile, systems)
+        if systems:
+            sources[profile["id"] + "-source.zip"] = profile
         for entry in profile["packages"]:
             if entry["release"] == release:
                 verify(profile, entry, folder)
                 wanted.add(filename(profile, entry))
-    require(wanted and wanted == {p.name for p in folder.glob("*.zip")}, "Unexpected or missing ZIPs")
+    present = {p.name for p in folder.glob("*.zip")}
+    if sources.keys() & present:
+        require(sources.keys() <= present, "Incomplete source archives")
+        for name, profile in sources.items():
+            path = profile["id"] + "/sources.json"
+            with zipfile.ZipFile(folder / name) as archive:
+                require(archive.namelist().count(path) == 1 and archive.getinfo(path).file_size <= (1 << 20),
+                        f"Invalid source manifest in {name}")
+                spec = json.loads(archive.read(path))
+                require(spec["profile"] == profile["id"] and
+                        spec["original_dll_sha256"] in profile["original_dll_sha256"], f"Wrong SDK in {name}")
+                for system in LIBRARIES:
+                    units = spec.get(system, {}).get("units", [])
+                    require(units and all(f"{profile['id']}/{system}/{u}" in archive.NameToInfo for u in units),
+                            f"Missing {system} sources in {name}")
+        present -= sources.keys()
+    require(wanted and wanted == present, "Unexpected or missing ZIPs")
     print(f"{release}: {len(wanted)} packages verified")
 
 
 def build(index, release, source, out):
     validate(index)
     require(re.fullmatch("gc-[1-9][0-9]{0,8}", release), "Expected a release tag such as gc-1")
+    for profile in index["profiles"]:
+        require_pair(profile, {s for s in LIBRARIES if (source / (s + "-amd64") / profile["id"]).is_dir()})
     out.mkdir(parents=True, exist_ok=False)
     for profile in index["profiles"]:
         for system in LIBRARIES:

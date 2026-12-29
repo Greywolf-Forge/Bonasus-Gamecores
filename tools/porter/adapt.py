@@ -120,6 +120,8 @@ def integer_flag_sets(source):
 def adapt_source(name, source):
     if name.endswith(".cpp"):
         source = wide_format_literals(source)
+        source = re.sub(r"(?m)^int settlersMaps\[\d+\](?=\[\d+\]\[\d+\]\s*=\s*\{)",
+                        "int settlersMaps[MAX_PLAYERS]", source)
         source = re.sub(r"(?m)^static (?=enum \w+\s*\{[^{}]*\};)", "", source)
         if "MODPORT_WIDEN(" in source and "#define MODPORT_WIDEN(" not in source:
             source = "#define X5_WIDE_TOKEN(s) L##s\n#define MODPORT_WIDEN(s) X5_WIDE_TOKEN(s)\n" + source

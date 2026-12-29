@@ -233,6 +233,82 @@
           "library_sha256": "0b9274498bbb47e75d3ac71b15482d476a50b328b894ab97e24682707f5de2bc",
           "sha256": "761c0d22ec96980b5c583730167d40ae5e00620d916baa807dee8c3a35dd11ed",
           "size": 4831184
+        },
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-5",
+          "library_sha256": "0b9274498bbb47e75d3ac71b15482d476a50b328b894ab97e24682707f5de2bc",
+          "sha256": "0b5be08fd548e2f0278f5285fc062c64afd5acb4d3b08470932591a279ec5051",
+          "size": 4831165
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-5",
+          "library_sha256": "8f2b73350f14ab6b71b7e647b5e01b442a8125aa131c75befebd34b18c6e8fa3",
+          "sha256": "0e21f455e1e9217dca67d69a76c1f483f88c14cbed31ce737b23a4b620e20e82",
+          "size": 4244899
+        }
+      ]
+    },
+    {
+      "id": "rfc319",
+      "name": "Rhye's and Fall of Civilization",
+      "version": "BTS 3.19",
+      "sdk": "Civilization IV Beyond the Sword 3.19",
+      "abi": 1,
+      "original_dll_sha256": [
+        "a0f0b9c4a3b7ed0eb913b7a81a4d5d9d795fad7ca92777dd3888f31f00610dcc"
+      ],
+      "credits": "Rhye, Firaxis Games / 2K, scenario authors and Bonasus contributors",
+      "license": "See Notices/ in each package",
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-5",
+          "library_sha256": "3eb582cf9db5cf9bc8aa0bf48cb868c0a850f9cba90ed4b8eb25c56c1e653132",
+          "sha256": "d0381ceafa2a1bb7bfa621454125ed7045fbc3d258c05b723ed673ec3350c694",
+          "size": 3120169
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-5",
+          "library_sha256": "43c9a37fa8fb66640bcbde6251ab018337bce000cc055c5f2bd2c20581132041",
+          "sha256": "cb55ab035a6cb0c4e75956841c77dc9db61f67ae99ffd7774fb6ead9451f0e57",
+          "size": 2700509
+        }
+      ]
+    },
+    {
+      "id": "rtw319",
+      "name": "The Road to War",
+      "version": "BTS 3.19",
+      "sdk": "Civilization IV Beyond the Sword 3.19",
+      "abi": 1,
+      "original_dll_sha256": [
+        "3162ec50e18038ef25fa87f3272757dc4afc351e37cf0b5eb0344e5a7408e734"
+      ],
+      "credits": "Dale, Firaxis Games / 2K, scenario authors and Bonasus contributors",
+      "license": "See Notices/ in each package",
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-5",
+          "library_sha256": "326161df26a21a1fcf2c122043d645d3c373a9202322fba41cf19519854fcd29",
+          "sha256": "b8bc31cbbcac13735554c8c42f75ab90d587ba2f3c8b5149dc39fe97210ee351",
+          "size": 3120424
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-5",
+          "library_sha256": "6ae63bb4718cc23b96aa88bb34dc949d361d074ae2017fa14b45d49d25a27c1d",
+          "sha256": "80efc707143ab22eca3a257b9e90ec08adfc8792ef4d8a6765ac51c3fd5e0a5d",
+          "size": 2695752
         }
       ]
     }

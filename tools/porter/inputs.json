@@ -216,6 +216,13 @@
       "retail": "328824c5b879a9b130560df38e1e1af152fa65a0fabdcf7452bbdfddb72ced85",
       "sdk": "197db49a6421c695e07af7c3f2b6140f27d97e255ab84cc374f00be3ada5f868"
     },
+    "rfc319": {
+      "features": [],
+      "output": "69f7bae726c49b4c22621eeb35c6390c6f9500570b5645f66e59244ab11138be",
+      "retail": "a0f0b9c4a3b7ed0eb913b7a81a4d5d9d795fad7ca92777dd3888f31f00610dcc",
+      "sdk": "64f9eba4e8c6e9aed38c9414390190b4c47f73d1e1e4942ff3e1c4a53519c2bd",
+      "vcproj": "b7d111008a3aaa854d985345b406a7b50d7dc816f0f89475a70afa46a43be989"
+    },
     "ri5563": {
       "features": [],
       "instantiate_xml": true,
@@ -229,6 +236,13 @@
       "output": "bba94f85dd306d77c1b7675ae37c64f6950eeb74ff0871e2cfdb83df4c178f5f",
       "retail": "7619afc7fc882fe168c620f055a5f478c20b4e58ba72fa4e5168ba9afc6b53bf",
       "sdk": "1112598420f58703ce2b50c526e5ab38a01e557b2a68308c5a2c704cdf4c81a3"
+    },
+    "rtw319": {
+      "features": [],
+      "output": "4cc32014a8c20a46b352ca3be548e6849b8564e3e6dede8a8c544f6a7080ebb2",
+      "retail": "3162ec50e18038ef25fa87f3272757dc4afc351e37cf0b5eb0344e5a7408e734",
+      "sdk": "5d117def8316ddfdc8bce5cd8849b2ca0471fe952be4a8560ad89a3ee628594e",
+      "vcproj": "205f784f9e8043093fa145a581d4a25e2f5e0ffaf0525f556fe48006be58fd87"
     }
   },
   "stock": "33cd23e12f323ec8809dde610d3f507265c75ed52328cabbeee733d85f74a5f3"

@@ -24,7 +24,7 @@ W Bonasusie od alfy 1.12 otwórz **Load a Mod** i zaznacz mod. Zielony znacznik 
 
 Zatwierdzenie innej biblioteki dla tego samego SDK wymaga testów z hostem. Opiekun wydania dołącza wtedy podpis do wpisu w indeksie. Paker sprawdza jego format. Bonasus weryfikuje podpis i zgodność także przy uruchomieniu offline. [Format podpisu](#signature).
 
-Użyj Pythona 3.10 lub nowszego. Uruchom polecenia z katalogu repozytorium. Przykład zakłada, że masz już zatwierdzone biblioteki dla swojego SDK. Paker nie kompiluje kodu. W `input` umieść tylko profile i systemy, które wydajesz.
+Użyj Pythona 3.10 lub nowszego. Uruchom polecenia z katalogu repozytorium. Przykład zakłada, że masz już zatwierdzone biblioteki dla swojego SDK. Paker nie kompiluje kodu. Każdy wydawany profil musi mieć w `input` oba pakiety, dla Linuksa x64 i Windows x64. Paker sprawdza komplet przed utworzeniem katalogu wynikowego.
 
 ```text
 input/
@@ -63,7 +63,7 @@ In Bonasus alpha 1.12 or later, open **Load a Mod** and select a mod. A green ch
 
 A different library for the same SDK must pass compatibility testing with the host. A release maintainer then attaches a signature to the index entry. The packer checks its format. Bonasus checks the signature and compatibility, including on offline launches. See the [signature format](#signature).
 
-Use Python 3.10 or later. Run the commands from the repository root. This example starts with qualified libraries for your SDK. The packer does not compile them. Put only the profiles and platforms you are releasing in `input`.
+Use Python 3.10 or later. Run the commands from the repository root. This example starts with qualified libraries for your SDK. The packer does not compile them. Include both Linux x64 and Windows x64 packages in `input` for every profile in this release. The packer checks for both before creating the output directory.
 
 ```text
 input/

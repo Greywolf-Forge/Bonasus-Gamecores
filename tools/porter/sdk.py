@@ -1,7 +1,8 @@
 import hashlib
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import re
 import subprocess
+import xml.etree.ElementTree as ET
 
 from . import adapt, settings
 
@@ -18,6 +19,25 @@ def require(actual, expected, what):
 def input_files(source, port):
     require(adapt.source_digest(source, (".cpp", ".h", ".inl")), port["sdk"], "mod SDK")
     names = {p.name for p in source.iterdir() if p.suffix in (".cpp", ".h", ".inl")}
+    if "vcproj" in port:
+        project = source / "CvGameCoreDLL.vcproj"
+        require(digest(project), port["vcproj"], "Visual C++ project")
+        root = ET.parse(project).getroot()
+        if root.tag != "VisualStudioProject" or root.get("Name") != "CvGameCoreDLL" or "makefile" in port:
+            raise ValueError("unrecognized GameCore project")
+        units = set()
+        for item in root.iter("File"):
+            path = PureWindowsPath(item.get("RelativePath", ""))
+            if path.suffix.lower() != ".cpp":
+                continue
+            if (len(path.parts) != 1 or path.name in units or path.name not in names or
+                    any("ExcludedFromBuild" in c.attrib for c in item.iter("FileConfiguration"))):
+                raise ValueError(f"unrecognized GameCore translation unit: {path}")
+            units.add(path.name)
+        units.discard("_precompile.cpp")
+        if not units:
+            raise ValueError("empty GameCore project")
+        return {f for f in names if not f.endswith(".cpp")} | units
     if "makefile" not in port:
         return names
     makefile = source / "Makefile"
@@ -62,7 +82,7 @@ def moved_text_calls(mod, base, native):
     return calls.sub(convert, mod)
 
 
-def merge(mod, base, native):
+def merge(mod, base, native, resolver=resolve):
     if not mod.exists() or (base.exists() and native.exists() and mod.read_bytes() == base.read_bytes()):
         return native.read_text(encoding="utf-8")
     if not base.exists() or not native.exists() or base.read_bytes() == native.read_bytes():
@@ -75,10 +95,12 @@ def merge(mod, base, native):
         delta.check_returncode()
     try:
         text, changes = re.subn(r"^<<<<<<< mod\n(.*?)^\|{7} base\n(.*?)^=======\n(.*?)^>>>>>>> linux\n",
-                                resolve, delta.stdout, flags=re.M | re.S)
+                                resolver, delta.stdout, flags=re.M | re.S)
         require(changes, delta.returncode, "merge conflict count")
         return text
     except ValueError as exc:
+        if resolver is not resolve:
+            raise ValueError(f"{mod.name}: {exc}") from exc
         moved = moved_text_calls(mod.read_text(encoding="utf-8"), base.read_text(encoding="utf-8"), native.read_text(encoding="utf-8"))
         if moved is not None:
             return moved
@@ -423,6 +445,13 @@ def bind_enum_types(source, types):
     return source
 
 
+def bind_enum_casters(files, header, enums):
+    known = set(re.findall(r"X3_SDK_INT_ENUM_TYPE\((\w+)\)", files[header]))
+    files["CvEnums.h"] = bind_enum_types(files["CvEnums.h"], enums - known)
+    for name in sorted(enums - known):
+        files[header] += "X3_SDK_INT_ENUM_TYPE(" + name + ")\n"
+
+
 def bind_readonly(files):
     if not any(".def_readonly(" in v for k, v in files.items() if k.endswith(".cpp")):
         return
@@ -455,10 +484,7 @@ def bind_sdk(files, base, reference, port, retail):
         if name.endswith(".cpp") and "BOOST_PYTHON_MEMBER_FUNCTION_OVERLOADS" in files[name]:
             files[name] = adapt.default_overloads(files[name], files)
     bind_readonly(files)
-    known = set(re.findall(r"X3_SDK_INT_ENUM_TYPE\((\w+)\)", files[header]))
-    files["CvEnums.h"] = bind_enum_types(files["CvEnums.h"], enums - known)
-    for name in sorted(enums - known):
-        files[header] += "X3_SDK_INT_ENUM_TYPE(" + name + ")\n"
+    bind_enum_casters(files, header, enums)
     files[bindings] = files[bindings].replace("python::enum_<", "x3bp::enum_<")
     city = "CyCityInterface1.cpp"
 
