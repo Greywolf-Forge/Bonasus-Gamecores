@@ -56,6 +56,7 @@ A new profile requires a matching [adapter](../ABI/#english), save format checks
 | [Dawn of Civilization 1.18.4](../Mods/Dawn-of-Civilization/1.18.4/) | `doc328824c5` |
 | [Realism Invictus 3.81 r5563](../Mods/Realism-Invictus/3.81-r5563/) | `ri5563` |
 | [Realism Invictus 4.0 r5681](../Mods/Realism-Invictus/4.0-r5681/) | `ri5681` |
+| [Realism Invictus 4.01 r5685](../Mods/Realism-Invictus/4.01-r5685/) | `ri5685` |
 | [Rhye’s and Fall of Civilization, BTS 3.19](../Mods/Rhyes-and-Fall-of-Civilization/) | `rfc319` |
 | [The Road to War, BTS 3.19](../Mods/The-Road-to-War/) | `rtw319` |
 

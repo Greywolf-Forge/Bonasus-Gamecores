@@ -311,6 +311,36 @@
           "size": 2695752
         }
       ]
+    },
+    {
+      "id": "ri5685",
+      "name": "Realism Invictus",
+      "version": "4.01",
+      "sdk": "r5685",
+      "abi": 1,
+      "original_dll_sha256": [
+        "8a80cceb348c99e9d6599aec6dcbd6bec90417182c62fdfc8b0d1d2dff46f42a"
+      ],
+      "credits": "Firaxis Games / 2K, Realism Invictus team",
+      "license": "See Notices/ in each package",
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-6",
+          "library_sha256": "9f2242109d0f3a4991729601c5ebab5f868d744f4963cb4b685e53e0dc6d7b82",
+          "sha256": "559abddce5d45d1be16fe18fb31251f46f1d6a0826d9609709a08cc9288cdc4b",
+          "size": 4060729
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-6",
+          "library_sha256": "b31bf35eafdc368e328089e87b47e40a32059a1744a2d03c2973531f5f33ed58",
+          "sha256": "a145f8a2c2a5dfe1e075fe060088242b76fa9d176542ce944551b75a396b09af",
+          "size": 3548820
+        }
+      ]
     }
   ]
 }
