@@ -10,7 +10,7 @@ W Bonasusie od alfy 1.12 otwórz **Load a Mod** i wybierz mod. Zielony znacznik 
 
 Przy ręcznej instalacji wybierz swój system w wierszu z wersją gry lub moda. Otwórz `Assets` wewnątrz ZIP-a. Skopiuj sam plik `libCvGameCoreDLL.so` lub `X5GameCore.dll` obok oryginalnego `CvGameCoreDLL.dll`. Dla BTS i samego BUG to `Beyond the Sword/Assets`, a dla pozostałych profili `Assets` w katalogu danego moda.
 
-Sam BUG 4.4 korzysta z GameCore BTS. Dla BUG z BULL wybierz bibliotekę BULL. Do Realism Invictus wybierz bibliotekę dla swojej wersji (3.81 lub 4.0).
+Sam BUG 4.4 korzysta z GameCore BTS. Dla BUG z BULL wybierz bibliotekę BULL. Do Realism Invictus wybierz bibliotekę dla swojej wersji (3.81, 4.0 lub 4.01).
 
 Dla [Chronicles of Mankind 1.3.4](Mods/Chronicles-of-Mankind/1.3.4/) przygotuj osobny katalog z plików 1.3.3 i źródeł Nexusa. Wersję reguł wskazuje plik `BonasusGameCore.source`.
 
@@ -24,11 +24,23 @@ In Bonasus alpha 1.12 or later, open **Load a Mod** and select a mod. A green ch
 
 For a manual install, pick your system in the row for your game or mod version. Open `Assets` inside the ZIP. Copy just `libCvGameCoreDLL.so` or `X5GameCore.dll` next to the original `CvGameCoreDLL.dll`. Use `Beyond the Sword/Assets` for BTS and standalone BUG, or the mod’s own `Assets` directory for every other profile.
 
-BUG 4.4 on its own uses the BTS GameCore. If you have BUG with BULL, choose BULL. For Realism Invictus, match your version (3.81 or 4.0).
+BUG 4.4 on its own uses the BTS GameCore. If you have BUG with BULL, choose BULL. For Realism Invictus, match your version (3.81, 4.0 or 4.01).
 
 For [Chronicles of Mankind 1.3.4](Mods/Chronicles-of-Mankind/1.3.4/), prepare a separate folder from your 1.3.3 media and Nexus’s sources. The `BonasusGameCore.source` file identifies the rules.
 
 [For mod authors](SDK/#english) · [SDK porter](SDK/Porter.md#english) · [Build from source](SDK/Build.md#english) · [Packages and updates](SDK/Packages.md#english) · [ABI](ABI/)
+
+## [gc-6](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-6)
+
+**PL** · Realism Invictus 4.01 wymaga Bonasusa 0.1.3-alpha lub nowszej zgodnej wersji. Jeśli grasz w 4.0, zachowaj bibliotekę dla [4.0](Mods/Realism-Invictus/4.0-r5681/).
+
+**EN** · Realism Invictus 4.01 requires Bonasus 0.1.3-alpha or a later compatible version. Keep the [4.0 library](Mods/Realism-Invictus/4.0-r5681/) if you play RI 4.0.
+
+| GameCore | Linux x64 | Windows x64 (experimental) | Źródła x64 / x64 sources |
+| --- | --- | --- | --- |
+| Realism Invictus 4.01 · r5685 | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-6/ri5685-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-6/ri5685-windows-amd64.zip) | [ZIP](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-6/ri5685-source.zip) |
+
+[SHA256SUMS · gc-6](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-6/SHA256SUMS)
 
 ## [gc-5](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-5)
 
@@ -90,3 +102,4 @@ For [Chronicles of Mankind 1.3.4](Mods/Chronicles-of-Mankind/1.3.4/), prepare a 
 - [RFC Dawn of Civilization 1.18.4](Mods/Dawn-of-Civilization/1.18.4/)
 - [Realism Invictus 3.81 · r5563](Mods/Realism-Invictus/3.81-r5563/)
 - [Realism Invictus 4.0 · r5681](Mods/Realism-Invictus/4.0-r5681/)
+- [Realism Invictus 4.01 · r5685](Mods/Realism-Invictus/4.01-r5685/)

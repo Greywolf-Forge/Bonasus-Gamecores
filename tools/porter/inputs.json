@@ -237,6 +237,13 @@
       "retail": "7619afc7fc882fe168c620f055a5f478c20b4e58ba72fa4e5168ba9afc6b53bf",
       "sdk": "1112598420f58703ce2b50c526e5ab38a01e557b2a68308c5a2c704cdf4c81a3"
     },
+    "ri5685": {
+      "features": [],
+      "instantiate_xml": true,
+      "output": "a83f640de244489a7abfe780251054b81d39b43f94062b4a81a32bba7bfeab06",
+      "retail": "8a80cceb348c99e9d6599aec6dcbd6bec90417182c62fdfc8b0d1d2dff46f42a",
+      "sdk": "859773c8d39cf5fd33acb63a701468b4f4c13ba8443c4686332115e4c88c314d"
+    },
     "rtw319": {
       "features": [],
       "output": "4cc32014a8c20a46b352ca3be548e6849b8564e3e6dede8a8c544f6a7080ebb2",

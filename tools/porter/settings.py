@@ -364,6 +364,18 @@ def render_tuning(item, marker=None, preview=()):
         parts += [option_block(r"\bbool\s+bEnDef\s*=", r"\bg_borderBlend\s*=[^;]+;"), CULTURE_OUTPUT]
     return "".join(parts) + "\t\t#undef INI_DEF\n\t}\n"
 
+def front_end_bar(item):
+    table, = re.findall(r"\bstatic\s+int\s+const\s+aBarH\[(\d+)\]\s*=\s*\{([\d,\s]+)\}\s*;", item.code)
+    count, values = int(table[0]), [int(x) for x in table[1].split(",")]
+    if (len(values) != count or not all(22 < h <= 32767 for h in values)
+            or not re.search(r"\baBarH\[iFont\]", item.code)):
+        raise ValueError("unrecognized front-end font heights")
+    heights = ", ".join(map(str, values))
+    return ("\n{\n\tstatic int const heights[] = {" + heights + "};\n"
+            "\tif (iFont >= 0 && iFont < (int)ARRAYSIZE(heights))\n"
+            '\t\tx5Setting("FrontEndBottomBarHeight", "%d", heights[iFont]);\n}\n')
+
+
 def link_time(image):
     header, = struct.unpack_from("<I", image, 0x3C)
     if image[header:header + 4] != b"PE\0\0":
@@ -382,6 +394,9 @@ def bind(files, utility_slot, retail):
         for name in item.names if kind == "definition" else ():
             owner.setdefault(name, []).append(index)
     receivers = dict(RECEIVERS)
+    if "setFrontEndBottomBarHeight" in owner:
+        bar, = owner["setFrontEndBottomBarHeight"]
+        receivers["setFrontEndBottomBarHeight"] = front_end_bar(rows[bar][0])
     marker, preview = None, ()
     samples = {"g_dwLodBiasDefault", "g_dwLodBiasUIFlag", "g_bTerrainSharpen", "g_dwMaxAniso"}
     uses_sampling = not samples.isdisjoint(owner)
