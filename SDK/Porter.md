@@ -56,10 +56,12 @@ A new profile requires a matching [adapter](../ABI/#english), save format checks
 | [Dawn of Civilization 1.18.4](../Mods/Dawn-of-Civilization/1.18.4/) | `doc328824c5` |
 | [Realism Invictus 3.81 r5563](../Mods/Realism-Invictus/3.81-r5563/) | `ri5563` |
 | [Realism Invictus 4.0 r5681](../Mods/Realism-Invictus/4.0-r5681/) | `ri5681` |
+| [Rhye’s and Fall of Civilization, BTS 3.19](../Mods/Rhyes-and-Fall-of-Civilization/) | `rfc319` |
+| [The Road to War, BTS 3.19](../Mods/The-Road-to-War/) | `rtw319` |
 
-**PL** · BTS 3.19 i samodzielny BUG 4.4 buduj bezpośrednio z `bts319-source.zip`. [RoM–AND r1091](../Mods/RoM-AND/r1091/) ma osobną recepturę z obsługą zapisu i Boost.Thread. Użyj `and1091-source.zip`.
+**PL** · BTS 3.19 i samodzielny BUG 4.4 buduj bezpośrednio z `bts319-source.zip`. [RoM–AND r1091](../Mods/RoM-AND/r1091/) ma osobną recepturę z obsługą zapisu i Boost.Thread. Użyj `and1091-source.zip`. Dla [CoM 1.3.4](../Mods/Chronicles-of-Mankind/1.3.4/) wybierz `com134-source.zip`.
 
-**EN** · Build BTS 3.19 and standalone BUG 4.4 directly from `bts319-source.zip`. [RoM–AND r1091](../Mods/RoM-AND/r1091/) has a separate recipe for its save format and Boost.Thread. Use `and1091-source.zip`.
+**EN** · Build BTS 3.19 and standalone BUG 4.4 directly from `bts319-source.zip`. [RoM–AND r1091](../Mods/RoM-AND/r1091/) has a separate recipe for its save format and Boost.Thread. Use `and1091-source.zip`. For [CoM 1.3.4](../Mods/Chronicles-of-Mankind/1.3.4/), use `com134-source.zip`.
 
 ## Examples
 

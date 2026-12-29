@@ -12,7 +12,7 @@ Przy ręcznej instalacji wybierz swój system w wierszu z wersją gry lub moda. 
 
 Sam BUG 4.4 korzysta z GameCore BTS. Dla BUG z BULL wybierz bibliotekę BULL. Do Realism Invictus wybierz bibliotekę dla swojej wersji (3.81 lub 4.0).
 
-Dla [Chronicles of Mankind 1.3.4](Mods/Chronicles-of-Mankind/1.3.4/) na Linuksie przygotuj osobny katalog z plików 1.3.3 i źródeł Nexusa. Wersję reguł wskazuje plik `BonasusGameCore.source`.
+Dla [Chronicles of Mankind 1.3.4](Mods/Chronicles-of-Mankind/1.3.4/) przygotuj osobny katalog z plików 1.3.3 i źródeł Nexusa. Wersję reguł wskazuje plik `BonasusGameCore.source`.
 
 [Dla autorów modów](SDK/#polski) · [Porter SDK](SDK/Porter.md#polski) · [Budowanie ze źródeł](SDK/Build.md#polski) · [Pakiety i aktualizacje](SDK/Packages.md#polski) · [ABI](ABI/)
 
@@ -26,9 +26,23 @@ For a manual install, pick your system in the row for your game or mod version. 
 
 BUG 4.4 on its own uses the BTS GameCore. If you have BUG with BULL, choose BULL. For Realism Invictus, match your version (3.81 or 4.0).
 
-For [Chronicles of Mankind 1.3.4](Mods/Chronicles-of-Mankind/1.3.4/) on Linux, prepare a separate folder from your 1.3.3 media and Nexus’s sources. The `BonasusGameCore.source` file identifies the rules.
+For [Chronicles of Mankind 1.3.4](Mods/Chronicles-of-Mankind/1.3.4/), prepare a separate folder from your 1.3.3 media and Nexus’s sources. The `BonasusGameCore.source` file identifies the rules.
 
 [For mod authors](SDK/#english) · [SDK porter](SDK/Porter.md#english) · [Build from source](SDK/Build.md#english) · [Packages and updates](SDK/Packages.md#english) · [ABI](ABI/)
+
+## [gc-5](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-5)
+
+**PL** · Oba scenariusze BTS i CoM na Windows wymagają Bonasusa 0.1.3-alpha lub nowszej zgodnej wersji. Przy starcie 0.1.3-alpha program proponuje pobranie każdej brakującej biblioteki BTS. Final Frontier i FfH Age of Ice korzystają z podstawowej biblioteki BTS. CoM na Linuksie działa już z 0.1.2-alpha.
+
+**EN** · Both BTS scenarios and CoM on Windows require Bonasus 0.1.3-alpha or a later compatible build. At startup, 0.1.3-alpha offers to download any missing BTS libraries. Final Frontier and FfH Age of Ice use the base BTS library. CoM on Linux also works with 0.1.2-alpha.
+
+| GameCore | Linux x64 | Windows x64 (experimental) | Źródła x64 / x64 sources |
+| --- | --- | --- | --- |
+| [Rhye's and Fall of Civilization](Mods/Rhyes-and-Fall-of-Civilization/) | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-5/rfc319-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-5/rfc319-windows-amd64.zip) | [rfc319](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-5/rfc319-source.zip) |
+| [The Road to War](Mods/The-Road-to-War/) | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-5/rtw319-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-5/rtw319-windows-amd64.zip) | [rtw319](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-5/rtw319-source.zip) |
+| [Chronicles of Mankind 1.3.4](Mods/Chronicles-of-Mankind/1.3.4/) | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-5/com134-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-5/com134-windows-amd64.zip) | [com134](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-5/com134-source.zip) |
+
+[SHA256SUMS · gc-5](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-5/SHA256SUMS)
 
 ## [gc-4](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-4)
 
