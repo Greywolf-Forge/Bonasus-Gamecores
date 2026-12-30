@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 import re
 import shutil
-import struct
 import subprocess
 import sys
 import tempfile
@@ -14,6 +13,7 @@ import zipfile
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
+from author import original_dll
 from porter import adapt, normalize, sdk, windows
 
 INPUTS = json.loads((TOOLS / "porter/inputs.json").read_bytes())
@@ -32,7 +32,7 @@ INTERFACES = {
 }
 
 
-def source_names(folder):
+def source_names(folder, partial=False):
     files = set()
     for path in folder.iterdir():
         if path.suffix not in (".cpp", ".h", ".inl"):
@@ -42,7 +42,7 @@ def source_names(folder):
         files.add(path.name)
     if len({s.lower() for s in files}) != len(files):
         raise ValueError("Ambiguous SDK filenames")
-    if not {"CvGameCoreDLL.h", "CvGame.cpp", "CvGlobals.cpp"} <= files:
+    if not files or not partial and not {"CvGameCoreDLL.h", "CvGame.cpp", "CvGlobals.cpp"} <= files:
         raise ValueError(f"Expected the mod C++ sources in {folder}. Use --sdk to supply them separately.")
     return files
 
@@ -125,18 +125,6 @@ def reference(base, files, out):
         (out / name).write_text(text, encoding="utf-8")
 
 
-def original_dll(path):
-    dll = path.read_bytes()
-    if len(dll) >= 64 and dll.startswith(b"MZ"):
-        offset, = struct.unpack_from("<I", dll, 60)
-        if 64 <= offset <= len(dll) - 26 and dll[offset:offset+4] == b"PE\0\0":
-            machine, = struct.unpack_from("<H", dll, offset + 4)
-            flags, magic = struct.unpack_from("<HH", dll, offset + 22)
-            if machine == 0x14C and flags & 0x2000 and magic == 0x10B:
-                return dll
-    raise ValueError(f"Expected a 32-bit Windows GameCore DLL at {path}")
-
-
 def output_digest(directory):
     digest = sha256()
     for path in sorted(directory.rglob("*")):
@@ -175,12 +163,24 @@ def vcproj_files(source, names):
 
 
 def choose_profile(args, dll, source):
-    retail = sha256(dll).hexdigest()
+    retail = sha256(dll).hexdigest() if dll else None
     rows = INPUTS["profiles"]
     matched = [name for name, row in rows.items() if row["retail"] == retail]
     if args.candidate is None:
-        if args.feature or args.makefile or args.vcproj or args.instantiate_xml:
+        if args.feature or args.makefile or args.vcproj or args.instantiate_xml or args.overlay or args.standard_types:
             raise ValueError("Only a new candidate can supply build settings")
+        if args.compatible_with:
+            name = args.compatible_with
+            row = rows.get(name, {})
+            if not row.get("contracts"):
+                raise ValueError(f"No supported local adapter for {name}")
+            if matched and name not in matched and not (row.get("family") and
+                    any(rows[m].get("family") == row["family"] for m in matched)):
+                raise ValueError("Original DLL belongs to a different SDK family")
+            row = dict(row, retail=retail)
+            if "overlay" in row:
+                row["overlay"] = sdk.sdk_digest(source)
+            return name, row
         if len(matched) != 1:
             raise ValueError(f"No matching SDK profile for {retail}")
         return matched[0], rows[matched[0]]
@@ -195,6 +195,12 @@ def choose_profile(args, dll, source):
         raise ValueError("Expected feature names without compiler options")
     row = dict(retail=retail, features=sorted(set(args.feature)), instantiate_xml=args.instantiate_xml,
                sdk=adapt.source_digest(source, (".cpp", ".h", ".inl")))
+    if args.standard_types:
+        row["standard_types"] = True
+    if args.overlay:
+        row["overlay"] = row.pop("sdk")
+        if args.parent_sdk:
+            row["parent_sdk"] = sdk.sdk_digest(args.parent_sdk)
     if args.makefile:
         makefile = source / "Makefile"
         if makefile.is_symlink():
@@ -213,35 +219,43 @@ def generate(args):
     target = args.output.absolute()
     if target.exists() or target.is_symlink():
         raise FileExistsError(target)
-    if any(target.resolve().is_relative_to(root) for root in (stock.parent, mod, source)):
+    parent = args.parent_sdk.resolve(strict=True) if args.parent_sdk else None
+    roots = [stock.parent, mod, source]
+    if parent:
+        roots.append(parent)
+        source_names(parent)
+    if any(target.resolve().is_relative_to(root) for root in roots):
         raise ValueError("Choose an output path outside the game and SDK")
     if not shutil.which("git"):
         raise FileNotFoundError("Git is required for three-way merges")
-    dll = original_dll(mod / "Assets/CvGameCoreDLL.dll")
-    source_names(source)
+    original = args.original or mod / "Assets/CvGameCoreDLL.dll"
+    dll = b"" if args.compatible_with and not args.original and not original.exists() else original_dll(original)
+    source_names(source, partial=True)
     profile, row = choose_profile(args, dll, source)
-    names = sdk.input_files(source, row)
-    if args.vcproj:
-        names = vcproj_files(source, names)
-    reserved = SUPPORT | {"x5_provider.cpp", "x5_mod_services.cpp"}
-    collision = {n.lower() for n in names} & {n.lower() for n in reserved}
-    if collision:
-        raise ValueError(f"Reserved source names {sorted(collision)}")
     for name, expected in INPUTS["files"].items():
         sdk.require(sdk.digest(stock / name), expected, "BTS 3.19 " + name)
     shared, provider, notices = shared_sources(args.stock)
-    print(f"{profile} · {len(names)} SDK files · {row['retail']}", flush=True)
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         work = Path(tmp)
+        source = sdk.source_tree(source, stock, INPUTS["files"], row, work, parent)
+        source_names(source)
+        if args.compatible_with or args.candidate and args.overlay:
+            row["sdk"] = sdk.sdk_digest(source)
+        names = sdk.input_files(source, row)
+        if args.vcproj:
+            names = vcproj_files(source, names)
+        reserved = SUPPORT | {"x5_provider.cpp", "x5_mod_services.cpp", "x5_external.cpp"}
+        collision = {n.lower() for n in names} & {n.lower() for n in reserved}
+        if collision:
+            raise ValueError(f"Reserved source names {sorted(collision)}")
+        print(f"{profile} · {len(names)} SDK files · {row['retail']}", flush=True)
         base, active, native = work / "base", work / "mod", work / "native"
         prepare(stock, INPUTS["files"], base)
         reference(base, shared, native)
         prepare(source, names, active)
-        files = {n: sdk.merge(active / n, base / n, native / n)
-                 for n in sorted(names | SUPPORT) if n != "_precompile.cpp"}
-        sdk.bind_sdk(files, base, native, row, dll)
-        linux = {k: sdk.platform_source(Path(k), v).encode() for k, v in files.items()}
+        files = sdk.convert_sdk(names, active, base, native, SUPPORT, row, dll)
+        linux = {k: v.encode() for k, v in files.items()}
         pe = linux.copy()
         windows.platform_services(pe)
         windows.materialize(pe, provider)
@@ -257,7 +271,11 @@ def generate(args):
         spec["linux"]["precompile"] = sorted(set(spec["linux"]["units"]) & INPUTS["files"].keys())
         (result / "sources.json").write_text(json.dumps(spec, indent=2) + "\n", encoding="ascii")
         digest = output_digest(result)
-        if not args.candidate:
+        if args.compatible_with:
+            import author
+            for platform in ("linux", "windows"):
+                author.describe(result, platform)
+        elif not args.candidate:
             sdk.require(digest, row["output"], "generated Linux and Windows trees")
         target.mkdir()
         result.rename(target)
@@ -266,16 +284,24 @@ def generate(args):
         print(platform, len(spec[platform]["units"]), "translation units")
     if args.candidate:
         print("Unqualified candidate. Test the ABI, save format and gameplay before requesting support.")
+    if args.compatible_with:
+        print("SDK inputs match the local adapter. Use build.py --local and test gameplay and save compatibility.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Port a BTS 3.19 mod SDK to x64 on Linux.")
     parser.add_argument("bts", type=Path, help="Beyond the Sword directory containing CvGameCoreDLL")
-    parser.add_argument("mod", type=Path, help="mod directory containing Assets/CvGameCoreDLL.dll")
+    parser.add_argument("mod", type=Path, help="mod directory (x86 DLL optional with --compatible-with)")
     parser.add_argument("stock", type=Path, help="bts319-source.zip from gc-1")
     parser.add_argument("output", type=Path, help="new directory outside the installation and SDK")
     parser.add_argument("--sdk", type=Path, help="custom SDK directory containing the mod's C++ files")
-    parser.add_argument("--candidate", help="new profile ID for an unrecognized DLL")
+    parser.add_argument("--original", type=Path, help="a separate original DLL, for example a second player limit")
+    parser.add_argument("--parent-sdk", type=Path, help="parent SDK to layer between stock and the supplied changes")
+    parser.add_argument("--overlay", action="store_true", help="candidate sources contain changes to BTS or a parent SDK")
+    parser.add_argument("--standard-types", action="store_true", help="candidate needs standard C++ types and typed pointer returns")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--candidate", help="new profile ID for an unrecognized DLL")
+    mode.add_argument("--compatible-with", metavar="PROFILE", help="check a custom SDK against a supported built-in adapter")
     parser.add_argument("--feature", action="append", default=[], help="candidate preprocessor symbol")
     project = parser.add_mutually_exclusive_group()
     project.add_argument("--vcproj", action="store_true", help="use Final Release|Win32 from CvGameCoreDLL.vcproj")

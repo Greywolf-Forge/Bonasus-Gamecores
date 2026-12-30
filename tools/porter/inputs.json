@@ -199,6 +199,73 @@
     "resource.h": "01b6238f6560e4285684fbd4e49c0b1448b13605060fdeb3ecbfeb7ac3621086"
   },
   "profiles": {
+    "adv113": {
+      "civ_slots": 18,
+      "family": "adv113",
+      "features": [],
+      "output": "7ffec4b19c4561b119d174c1e98f66c2716ea56830c694c91785658377beb829",
+      "player_limit_define": true,
+      "retail": "00ad6904e2ebb6679d0331096a0d36651780f2f50d4d13f00f9588aa07f6aabc",
+      "sdk": "8aa1c98c2bcc366ae801e1cff73466cd130b2f4931087f7ee96349f125ad8a3e"
+    },
+    "adv113wide": {
+      "civ_slots": 48,
+      "family": "adv113",
+      "features": [],
+      "output": "00a78dbfcb4a21cf417c0530c49ba0ba1ded9d56ba3cba96f668d76ae6b90b2b",
+      "player_limit_define": true,
+      "retail": "c8ba6b8c74f72a69b8a4484030e3c6edef6b3fa15e8b09c8bccc349d1e58dfb4",
+      "sdk": "8aa1c98c2bcc366ae801e1cff73466cd130b2f4931087f7ee96349f125ad8a3e"
+    },
+    "bbai101": {
+      "civ_slots": 18,
+      "contracts": {
+        "linux": "dc0803cfa1b290ad6608106b9a4587a9bf49abd7ebb8ccc0777cc7d212bb928f",
+        "windows": "f41402f83bf23b042493b550d1f54e9ec22f8c8b37005beb06a79f0aba05fdcd"
+      },
+      "family": "bbai101",
+      "features": [],
+      "output": "bbcef2af806f4b8a5d39828757d2468fe16b613f1fc6e1446ad0306a5e4fc24c",
+      "overlay": "9b48260a7be14fbe9162b2030770f17ecc7c5ad3e65590d384eac96dc7f1326b",
+      "player_limit_define": true,
+      "retail": "49362aae5cc7648cdf150fa554e0f5dbd93772699aedd32e666fe467afe2ac48",
+      "sdk": "b58e204e1b9bea672c457ce9f79faa2f53e5477f0434860a391b37ca977f5bc1",
+      "source_contracts": {
+        "linux": "aedad6071808dbda2005c5a2fc8623527a80766b2ddbc0d880d9268854bdd0a8",
+        "windows": "15481026b9dd1f94160e8b4258e2782f5b465d1c3d4c196791c205fca48f3fde"
+      },
+      "standard_types": true
+    },
+    "bbai101wide": {
+      "civ_slots": 48,
+      "contracts": {
+        "linux": "5382be41d8bb8deb9f36123359abac6185fbecc21f3658552efd57e4ec21a328",
+        "windows": "128d1fc1d798294d0e332c73f82923163eb77814180c04a0121a5570d36dd356"
+      },
+      "family": "bbai101",
+      "features": [],
+      "output": "7e1d290e60dd96ed2197cd69db0b3996e112bb4a871aa4c49a553bf660b1fa6a",
+      "overlay": "9b48260a7be14fbe9162b2030770f17ecc7c5ad3e65590d384eac96dc7f1326b",
+      "player_limit_define": true,
+      "retail": "986ba06541189d5e6d7f6b2fb7cf9eab158a9a60d707470ac83fc6e68debd6e2",
+      "sdk": "b58e204e1b9bea672c457ce9f79faa2f53e5477f0434860a391b37ca977f5bc1",
+      "source_contracts": {
+        "linux": "7f2a4836dfff4fbfb1b29483106c156f49a33595419039f368b6c32488ad745d",
+        "windows": "15f6afcaa3488ba250be3fb4bb3d4a21771b63c44936e4389ee8435da3b8d484"
+      },
+      "standard_types": true
+    },
+    "buffy005": {
+      "features": [
+        "_BUFFY",
+        "_MOD_GWARM",
+        "_MOD_SENTRY"
+      ],
+      "makefile": "db470a3808184f40b71c42453e4cbc4810a1470fc508f311619d9d2892b4a91c",
+      "output": "9656c0260340db9d33416c4a67946355b05331f7724529c3a887770522e2c81a",
+      "retail": "f60d7fbf70585a9d51798df66d8c23c942c5def05a78281e246a4d189914e3d3",
+      "sdk": "dd5e7263752e994af9d24ccc3947026d609562eea18196e83d4c5bef6f304344"
+    },
     "bull182": {
       "features": [
         "_MOD_AIAUTOPLAY"
@@ -215,6 +282,56 @@
       "output": "6db9c02fbb2fc094471b3492e2f536399347c8bcc363ad6d0b0a689c907c0c46",
       "retail": "328824c5b879a9b130560df38e1e1af152fa65a0fabdcf7452bbdfddb72ced85",
       "sdk": "197db49a6421c695e07af7c3f2b6140f27d97e255ab84cc374f00be3ada5f868"
+    },
+    "kmod146": {
+      "contracts": {
+        "linux": "5c2444b70bc1abdc474092988e999b1d5013a65585eede9d59c21865db8fd2f8",
+        "windows": "e0894c24ff221b989e42920ef73e386b9ca5c28f73708f16283a6bef335b9546"
+      },
+      "features": [],
+      "makefile": "22b41908b502f10b9b9894b6307b429d2b556aa1eb100dd55a2882951557c6b6",
+      "output": "6d24581f1ae57130697174e3610920705121bc6b99397468c7835cbc220abb17",
+      "retail": "f0d60422aed839ace9b49ef700d226707082efee909739b659e3a2793526ac9a",
+      "sdk": "4d237c4315cbb9f7ff10ae3dde6c54e27f51cc7d2fb71e2ef3b88b9933b41d34",
+      "source_contracts": {
+        "linux": "c1cee6f6d95b217d5a5f4838b0e4082c2b4c0e8cc6c18cbf87ff8ac4f723fa63",
+        "windows": "1fa2fdf39e02647c604f4f53e81b84b4cdc723e2e72c76856e3bc8ae383ef8a3"
+      },
+      "standard_types": true
+    },
+    "revdcm290": {
+      "features": [
+        "_MOD_SENTRY",
+        "_MOD_FRACTRADE",
+        "_MOD_GOVWORKERS",
+        "_MOD_GWARM",
+        "_MOD_SHAM_SPOILER"
+      ],
+      "makefile": "7aabc6501d8734b8cf83e873a812c490362aab392220ba667af96af85f4513b3",
+      "output": "8671b6973d0ec7d11ad7c655ec26a46b3a9ffbe71fe69901e1e135de1e20689d",
+      "overlay": "3bb5e900689c1789cd37f5413f026b11bde83815bfbc759af529cdd5402dc099",
+      "release_features": true,
+      "retail": "4b9cad08c8b860b0cfee8f3e0aa0d2d95d29f3478de96b39cf1178dc4cbe1daf",
+      "sdk": "68bd498c8d287af9ea85444d74224ea0f2f5b4b41baf29725a64f8c0e78c9f7b",
+      "standard_types": true
+    },
+    "revdcm300": {
+      "features": [
+        "KMOD_PATH_FINDER",
+        "_MOD_SENTRY",
+        "_MOD_FRACTRADE",
+        "_MOD_GOVWORKERS",
+        "_MOD_GWARM",
+        "_MOD_SHAM_SPOILER"
+      ],
+      "makefile": "e1550cb5342136f813fc5a9e52541d2224c9fb2748606a0483f7185e18b2b71b",
+      "output": "69393388baf440f49f9d036e15c89314af3b4f2873b5ab4327c786e48aeb7e90",
+      "overlay": "8a84a83c33905d0cc133a3c0535795df868205a88a1b47620b6b1e3289f6e3e3",
+      "parent_sdk": "42c0b12cadb9ca5dd962c1b70d662b924089e5dc521bd0ead8199d7ed44a2248",
+      "release_features": true,
+      "retail": "e248883708e40db08a3d63c13ff1ec86883496fb6d5b628f5c8f70c99dff9ec9",
+      "sdk": "01f0eb048e3f06d192646b9f76e24ab30d8e7224e076c5d0c5c3a43d7ebfda4b",
+      "standard_types": true
     },
     "rfc319": {
       "features": [],

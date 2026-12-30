@@ -65,9 +65,10 @@ def materialize(inputs, provider):
     if count != 1 or b"BOOL APIENTRY DllMain" in guarded:
         raise ValueError("unexpected GameCore lifecycle")
     city = "CvCity.cpp"
-    original = b"srand(7297 * iSeedX + 2909  * iSeedY);\n\treturn (rand()"
-    if inputs[city].count(original) != 1:
+    seed_draw = (rb"srand\((7297 \* (?:iSeedX \+ 2909  \* iSeedY|getX\(\) \+ 2909  \* getY\(\)))\);"
+                 rb"\n\t+((?:return|int iSeed =) \()rand\(\)")
+    data, draws = re.subn(seed_draw, rb"\2x5_city_random_v1(\1)", inputs[city])
+    if draws != 1:
         raise ValueError("unexpected city CRT boundary")
-    inputs[city] = (b'extern "C" int x5_city_random_v1(unsigned);\n' +
-                    inputs[city].replace(original, b"return (x5_city_random_v1(7297 * iSeedX + 2909  * iSeedY)"))
+    inputs[city] = b'extern "C" int x5_city_random_v1(unsigned);\n' + data
     inputs["x5_provider.cpp"] = provider
