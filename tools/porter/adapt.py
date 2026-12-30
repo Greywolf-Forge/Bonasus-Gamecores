@@ -4,14 +4,11 @@ import re
 
 def wide_format_literals(source):
     call = re.compile(r'\b[fF]ormat\(\s*L"((?:[^"\\\n]|\\.)*)"\s*,')
-    conversion = re.compile(r"%(%|[-+ #0]*[\d*]*(?:\.[\d*]*)?[hlLwI\d]*[a-zA-Z])")
     sign = re.compile(r'(\?\s*)("[+-]")(\s*:\s*)""(?=[\s)]*\Z)')
     token = re.compile(r'"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'|.', re.S)
     edits = []
     for match in call.finditer(source):
-        kinds = [c for c in conversion.findall(match[1]) if c != "%"]
-        if any("*" in c for c in kinds):
-            continue
+        kinds = wide_format_slots(match[1])
         depth, start, args = 0, match.end(), []
         for t in token.finditer(source, match.end()):
             if t[0] in "([{":
@@ -23,14 +20,22 @@ def wide_format_literals(source):
                 start = t.end()
                 if t[0] != ",":
                     break
-        for kind, (lo, hi) in zip(kinds, args):
-            if kind.lstrip("-+ #0123456789.") in ("s", "ls"):
+        for is_wide, (lo, hi) in zip(kinds, args):
+            if is_wide:
                 fixed = sign.sub(r'\1L\2\3L""', source[lo:hi])
                 if fixed != source[lo:hi]:
                     edits.append((lo, hi, fixed))
     for lo, hi, fixed in reversed(edits):
         source = source[:lo] + fixed + source[hi:]
     return source
+
+
+def wide_format_slots(fmt):
+    conversion = re.compile(r"%(%|[-+ #0]*[\d*]*(?:\.[\d*]*)?[hlLwI\d]*[a-zA-Z])")
+    kinds = [c for c in conversion.findall(fmt) if c != "%"]
+    if any("*" in c for c in kinds):
+        return []
+    return [c.lstrip("-+ #0123456789.") in ("s", "ls") for c in kinds]
 
 
 def member_declarations(source):
@@ -52,19 +57,19 @@ def default_overloads(source, headers):
     for row in spec.findall(source):
         helper, owner, method, lo, hi = row
         lo, hi = int(lo), int(hi)
-        if lo == hi:
-            continue
         api = re.sub(r"/\*.*?\*/|//[^\n]*", "", headers[owner + ".h"], flags=re.S)
-        params, = re.findall(rf"\b{method}\(([^();]*)\)\s*(?:const\s*)?;", api)
+        params, = re.findall(rf"^[ \t]*(?!return\b)[\w:&* \t]+[ \t]+{method}\(([^();]*)\)\s*(?:const\s*)?[;{{]", api, re.M)
         fields = params.split(",") if params.strip() else []
-        if len(fields) != hi or lo >= hi or any("=" not in p for p in fields[lo:]):
+        if lo == hi == len(fields):
+            continue
+        if len(fields) < hi or lo > hi or any("=" not in p for p in fields[lo:]):
             raise ValueError(f"invalid SDK default arguments for {owner}::{method}")
         signature = re.compile(
-            rf'^([ \t]*)\.def\("(\w+)", &{owner}::{method}, {helper}\(python::args\([^\n]*?\), ("[^"]*")\)\)$', re.M)
+            rf'^([ \t]*)\.def\("(\w+)", &{owner}::{method}, {helper}\(\s*(?:python::)?args\([^\n]*?\), ("[^"]*")\)\)$', re.M)
         match, = signature.finditer(source)
         indent, name, doc = match.groups()
         overloads = []
-        for n in range(lo, hi):
+        for n in range(lo, min(hi + 1, len(fields))):
             args = [f"{owner}& self"]
             values = []
             for arg in fields[:n]:
@@ -76,7 +81,8 @@ def default_overloads(source, headers):
                 values.append(ident[0])
             call = f"self.{method}({', '.join(values)})"
             overloads.append(f'{indent}.def("{name}", []({", ".join(args)}) -> decltype(auto) {{ return {call}; }}, {doc})')
-        overloads.append(f'{indent}.def("{name}", &{owner}::{method}, {doc})')
+        if hi == len(fields):
+            overloads.append(f'{indent}.def("{name}", &{owner}::{method}, {doc})')
         source = source.replace(match[0], "\n".join(overloads))
         source = spec.sub(lambda m: "" if m[1] == helper else m[0], source)
     return source
@@ -229,13 +235,15 @@ def game_lifetime(source):
 
 def match_array_deletes(name, source):
     owners = {
-        "CvReplayInfo.cpp": ("m_pcMinimapPixels", "unsigned char", 2, 3),
+        "CvReplayInfo.cpp": ("m_pcMinimapPixels", "(?:unsigned char|byte)", 2, 3),
         "CvDLLButtonPopup.cpp": ("paeNewCivics", "CivicTypes", 1, 1),
     }
     if name not in owners:
         return source
     field, element, allocations, releases = owners[name]
     code = re.sub(r"/\*.*?\*/|//[^\n]*", "", source, flags=re.S)
+    if not re.search(rf"\b{field}\b", code):
+        return source
     writes = re.findall(rf"\b{field}\s*=(?!=)\s*([^;]+);", code)
     if len(writes) != allocations or any(
         not re.fullmatch(rf"new\s+{element}\s*\[.+\]\s*", expr) for expr in writes

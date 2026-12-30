@@ -21,7 +21,8 @@ class ModPort(unittest.TestCase):
         self.src.mkdir(parents=True)
         for name in ("CvGameCoreDLL.h", "CvGame.cpp", "CvGlobals.cpp"):
             (self.src / name).write_bytes(b"int value;\r\n")
-        self.args = SimpleNamespace(candidate=None, feature=[], instantiate_xml=False, makefile=False, vcproj=False,
+        self.args = SimpleNamespace(candidate=None, compatible_with=None, feature=[], instantiate_xml=False, makefile=False, vcproj=False,
+                                    overlay=False, standard_types=False, parent_sdk=None, original=None,
                                     mod=self.mod, bts=self.root, sdk=None, output=self.root / "out")
         self.dll = bytearray(256)
         self.dll[:2] = b"MZ"

@@ -341,6 +341,246 @@
           "size": 3548820
         }
       ]
+    },
+    {
+      "id": "buffy005",
+      "name": "BUFFY",
+      "version": "3.19.005",
+      "sdk": "BULL 1.2 b182, BUFFY",
+      "abi": 1,
+      "original_dll_sha256": [
+        "f60d7fbf70585a9d51798df66d8c23c942c5def05a78281e246a4d189914e3d3"
+      ],
+      "credits": "Firaxis Games / 2K, BUFFY and BUG teams, BULL contributors, Bonasus contributors",
+      "license": "See Notices/ in each package",
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "146845c87652dcc83c447203534c93ff751159c4085254dac97eb295bd2478c6",
+          "sha256": "691381cf7619ee15f45d027c7b4701ded244633abeb978eb2297a6f9df4f2a9f",
+          "size": 3200247
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "558e770b8d2926147260bf4b851e2a466e6b390a6f53e91773ef1a014f11b2fc",
+          "sha256": "ab306098ee6eaea65e5db2607c00c3e411dd3e148eb79e8a1d9b2e155e93b1e9",
+          "size": 2775281
+        }
+      ]
+    },
+    {
+      "id": "adv113",
+      "name": "AdvCiv",
+      "version": "1.13",
+      "sdk": "18 civilizations",
+      "abi": 1,
+      "original_dll_sha256": [
+        "00ad6904e2ebb6679d0331096a0d36651780f2f50d4d13f00f9588aa07f6aabc"
+      ],
+      "credits": "Firaxis Games / 2K, f1rpo, karadoc and contributors, Bonasus contributors",
+      "license": "See Notices/ in each package",
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "fba3d33e78eb08c9abb28c1d501a141340bb977dbf96bb971c78ed5fff666edf",
+          "sha256": "f525605f77a18f6e123388525961ce06704bf396bf78f398509f6f1ee3af7922",
+          "size": 4821110
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "fd6684a421d1ce29b13a0347e9fd1d66896f5c0c7a59170e294576230be889cf",
+          "sha256": "78a8975ef70cc2a5b73e03500ad5f07f6bb76ca2ec8373afeb53169c48b0b266",
+          "size": 4268111
+        }
+      ]
+    },
+    {
+      "id": "adv113wide",
+      "name": "AdvCiv",
+      "version": "1.13",
+      "sdk": "48 civilizations",
+      "abi": 1,
+      "original_dll_sha256": [
+        "c8ba6b8c74f72a69b8a4484030e3c6edef6b3fa15e8b09c8bccc349d1e58dfb4"
+      ],
+      "credits": "Firaxis Games / 2K, f1rpo, karadoc and contributors, Bonasus contributors",
+      "license": "See Notices/ in each package",
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "799327b06e4825b9d80b7ba228170fa6a3ea10891158323478e6beebbb5cc58b",
+          "sha256": "e0e612216af8d0dc48f5056c2dcfb75c8a017f1d6ff2af5145f5c2e36fe499c0",
+          "size": 4831901
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "85cec3107b8653bee6e8af954536f1fd4b9a8091e4562310d906a8f592f0a7f2",
+          "sha256": "3cbe61dba362887e88357aaa7e76126acccefa60c3eb1fd5558f5370bd7a3593",
+          "size": 4277658
+        }
+      ]
+    },
+    {
+      "id": "kmod146",
+      "name": "K-Mod",
+      "version": "1.46",
+      "sdk": "K-Mod 1.46",
+      "abi": 1,
+      "original_dll_sha256": [
+        "f0d60422aed839ace9b49ef700d226707082efee909739b659e3a2793526ac9a"
+      ],
+      "credits": "Firaxis Games / 2K, karadoc and contributors, Bonasus contributors",
+      "license": "See Notices/ in each package",
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "bcaf7ef2dc499fd948b7b8ced5bb7deb2506fff1996d992d92576e6b30099503",
+          "sha256": "64adb9ed8cb25a662454bed6626d44942108b4c1d5d63e7ccad0edebe48521df",
+          "size": 3394480
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "e9d47b1b3126a611bfb76eb1a928918922f0676efd29210d2b7ed2c74a81a4aa",
+          "sha256": "3b318763c4bcea2cae3e0bd2d0e6bc771528dc554c8170b22aab7053b99b03bb",
+          "size": 2951941
+        }
+      ]
+    },
+    {
+      "id": "bbai101",
+      "name": "Better BTS AI",
+      "version": "1.01",
+      "sdk": "18 civilizations",
+      "abi": 1,
+      "original_dll_sha256": [
+        "49362aae5cc7648cdf150fa554e0f5dbd93772699aedd32e666fe467afe2ac48"
+      ],
+      "credits": "Firaxis Games / 2K, Better BTS AI team, Bonasus contributors",
+      "license": "See Notices/ in each package",
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "157bafa19d3e13c5fdff632af946db9e7638c1bf4254bbc476e76bc519eb3932",
+          "sha256": "ef57f50a948615d5c244832fb216cb4598ed0be0dfab2c442a8c6513f007fe5f",
+          "size": 3207471
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "bf44092aa5e224b7d89b48bae70137114a2bd61c8d219940a1a1c9284f9104cc",
+          "sha256": "c330cd20433c455b14e745794c15936f0bbfda7b6919aa5e51c09b32a3972fd4",
+          "size": 2779731
+        }
+      ]
+    },
+    {
+      "id": "bbai101wide",
+      "name": "Better BTS AI",
+      "version": "1.01",
+      "sdk": "48 civilizations",
+      "abi": 1,
+      "original_dll_sha256": [
+        "986ba06541189d5e6d7f6b2fb7cf9eab158a9a60d707470ac83fc6e68debd6e2"
+      ],
+      "credits": "Firaxis Games / 2K, Better BTS AI team, Bonasus contributors",
+      "license": "See Notices/ in each package",
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "acd6602dcd357b8638b7d523d070cf98760851f422c508d71a610ad2cf4d70ce",
+          "sha256": "ec8a7d41dca65093c2b8825ff16f8126a6fbea578b23b4da41b7e15301e6b04f",
+          "size": 3207776
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "48b44658193dc5525fc03061ea168591beb594826fc4480573df709ff19a7aff",
+          "sha256": "5e282faecd7ff01d3bf8ad6562dda7a47ecbcb04f74586eec73ce936e4ce4c76",
+          "size": 2780057
+        }
+      ]
+    },
+    {
+      "id": "revdcm290",
+      "name": "RevolutionDCM",
+      "version": "2.90",
+      "sdk": "Subversion r687",
+      "abi": 1,
+      "original_dll_sha256": [
+        "4b9cad08c8b860b0cfee8f3e0aa0d2d95d29f3478de96b39cf1178dc4cbe1daf"
+      ],
+      "credits": "Firaxis Games / 2K, RevolutionDCM team, Bonasus contributors",
+      "license": "See Notices/ in each package",
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "d85528335b0f9a25d8efb29541730cdc66786e043558228bdc8b12dd7d819cfa",
+          "sha256": "edd8e2115739c56754d2ad7dee3fed24b5a0c792ac9ff567a8131d925838010f",
+          "size": 3716187
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "f1969e524081e44c699503b1482cea738c3bf47b4e1dad2868eff08d306784b8",
+          "sha256": "9202297b349b2d5dd5363846dd87de07250da278d84aee1884033fd56088d829",
+          "size": 3261009
+        }
+      ]
+    },
+    {
+      "id": "revdcm300",
+      "name": "RevolutionDCM",
+      "version": "3.00 pre-release",
+      "sdk": "Subversion r701",
+      "abi": 1,
+      "original_dll_sha256": [
+        "e248883708e40db08a3d63c13ff1ec86883496fb6d5b628f5c8f70c99dff9ec9"
+      ],
+      "credits": "Firaxis Games / 2K, RevolutionDCM team and K-Mod contributors, Bonasus contributors",
+      "license": "See Notices/ in each package",
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "4b20528c4bb51e5564dd4bf5a591ecb8b68f1e52d3ea84cbde73bea609ff1248",
+          "sha256": "80cb0817521db38142ca999b6864bc492019f8e812d2d7930b4f8cb0d6d524e3",
+          "size": 3798217
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-7",
+          "library_sha256": "6e0f1829706cb50e3853ac5f838772b13eec6ad92fc2ed1b4f670017a307d1ee",
+          "sha256": "d026ac4fd2cfa447720ef3d347d53dc00b19f3868a3bbcdf7416019ff848cc4b",
+          "size": 3318763
+        }
+      ]
     }
   ]
 }

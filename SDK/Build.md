@@ -49,3 +49,51 @@ python3 tools/build.py "$SOURCE" windows out-windows --python "$PY_WINDOWS" --py
 | --- | --- | --- |
 | Linux x64 | `g++` | `out-linux/libCvGameCoreDLL.so` |
 | Windows x64 | `x86_64-w64-mingw32-g++` | `out-windows/X5GameCore.dll` |
+
+## Lokalne GameCore · Local GameCores
+
+### Dla autora
+
+Ta ścieżka jest dostępna od Bonasusa 0.1.4-alpha. Wymaga jednego z wbudowanych adapterów wymienionych poniżej. Wystarczy skopiować gotowe narzędzia razem z katalogiem `tools/porter` lub rozpakować odpowiednią paczkę źródłową z plikiem `tools/author.py`. Do budowy nie jest potrzebna prywatna kopia silnika, dostęp do sieci ani zgłoszenie moda do katalogu.
+
+| Adapter | Baza | Limit cywilizacji |
+| --- | --- | --- |
+| `kmod146` | K-Mod 1.46 | 18 |
+| `bbai101` | Better BTS AI 1.01 | 18 |
+| `bbai101wide` | Better BTS AI 1.01 | 48 |
+
+Najłatwiejszy pierwszy test to zmiana reguły gry w istniejącym pliku `CvPlayer.cpp`. Dla źródeł z osobnej kopii SDK zacznij od polecenia z `--compatible-with`. W przypadku rozpakowanej paczki źródłowej zacznij od `build.py`. Wybierz właściwy wariant przed kompilacją. Nazwa wariantu wpisana przy pakowaniu służy wyłącznie do identyfikacji.
+
+Adapter zakłada tę samą deklarację klas, układ danych, punkty wejścia, wiązania, parametry kompilacji i zasady życia obiektów. Narzędzia kontrolują nagłówki, pliki pomocnicze, integrację DLL i XML oraz przepis budowy na każdą platformę. Zmiany w wybranych implementacjach `Cv*.cpp` pozostają po stronie autora. Zmiana nagłówka, nawet kosmetyczna, może wymagać nowej kwalifikacji. Jeśli zmiana wymaga innego adaptera lub funkcji silnika, ten tryb jej nie obsługuje.
+
+Użyj stałego `--id` i zmieniaj `--version` przy aktualizacjach. Zmieniaj `--saves` przy każdej niezgodnej zmianie formatu zapisu. Stara wartość to deklaracja autora o zgodności zapisu, którą trzeba sprawdzić w grze na obu systemach. Przechowuj kopie starych zapisów poza katalogiem roboczym. Nowa gra, kilka tur, zapis, wyjście z procesu, wczytanie i dalsza gra to minimalna próba po zmianie biblioteki.
+
+### For authors
+
+Use Bonasus 0.1.4-alpha or later and one of the built-in adapters in the table above. Keep the complete tools directory, including `tools/porter`, or extract a supported source bundle containing `tools/author.py`. The process works offline without a private engine checkout or entry in the public catalog.
+
+A first experiment can change a game rule in an existing `CvPlayer.cpp`. Use `--compatible-with` when starting from a separate SDK tree. For a prepared source bundle, begin with `build.py`. Choose the player limit through the build profile. The variant string supplied during packaging is a label.
+
+Keep class layouts, interface bindings, entry points, build settings and object lifetimes compatible. The tools check headers, support files, DLL and XML integration and the build recipe for each target. Authors can change selected `Cv*.cpp` implementations. Even a cosmetic header edit can require new qualification. This workflow does not support a custom adapter or missing engine services.
+
+Keep `--id` stable. Change `--version` for updates and change `--saves` for every incompatible save change. Reusing the save ID declares that an update can load those saves. Verify this on both systems. Back up previous saves separately. Start a game, play several turns, save, exit the process, reload and play further turns.
+
+### Przykład · Example
+
+W repozytorium z pełnym porterem, dla własnego drzewa SDK · In the full porter checkout, with a custom SDK tree
+
+```sh
+python3 tools/port.py "$BTS" "$MOD" "$STOCK_ZIP" "$SOURCE" --sdk "$MOD/CvGameCoreDLL" --compatible-with kmod146
+```
+
+Dla gotowego archiwum źródeł ustaw `SOURCE="$PWD"` w jego rozpakowanym katalogu · For the prepared source archive set `SOURCE="$PWD"` in the extracted profile directory
+
+```sh
+python3 tools/build.py "$SOURCE" linux local-linux --local --python "$PY_LINUX" --pybind11 "$PYBIND11" -j 4
+python3 tools/build.py "$SOURCE" windows local-windows --local --python "$PY_WINDOWS" --pybind11 "$PYBIND11" -j 4
+python3 tools/author.py package-v1 local-linux local-windows --id MyMod --version 1 --variant standard --saves rules1
+```
+
+**Instalacja.** Dla moda z oryginalną DLL dodaj w ostatnim poleceniu `--original "$MOD/Assets/CvGameCoreDLL.dll"` i zostaw tę DLL w modzie. Jeśli już korzystasz z pliku identyfikacji źródła, wskaż go przez `--original "$MOD/Assets/BonasusGameCore.source"`. Dla nowego moda bez DLL polecenie utworzy ten plik w `Assets`. Włącz zawartość katalogu `package-v1` do katalogu moda obok jego zasobów. Możesz dołączyć jedną lub obie wersje systemowe. Zachowaj starsze katalogi wersji do czasu sprawdzenia aktualizacji. W grze wybierz **Load a Mod**, nazwę moda i lokalną wersję. Przed potwierdzeniem porównaj SHA-256 z danymi autora. Zmiana biblioteki lub adaptera wymaga sprawdzenia nowej pary. Plik identyfikacyjny i sumy kontrolne nie dowodzą wiarygodności autora. Biblioteka działa jako kod natywny w procesie gry. Przed dystrybucją sprawdź licencje wykorzystanych źródeł i dołącz wymagane informacje.
+
+**Installation.** For a mod with an existing DLL append `--original "$MOD/Assets/CvGameCoreDLL.dll"` to the final command and keep that DLL installed. Reuse an existing source marker with `--original "$MOD/Assets/BonasusGameCore.source"`. For a new mod without an x86 DLL the command creates that marker in `Assets`. Merge the contents of `package-v1` into the mod folder alongside its assets. You may include either or both platform builds. Keep older version folders until you have tested your update. In the player choose **Load a Mod**, the mod and its local version. Compare SHA-256 with the author's information before confirming. Recheck the pair when either the adapter or the library changes. The marker and checksums do not establish trust in the author. A GameCore runs native code in the game process. Check upstream licenses and provide the required notices and sources before distributing a mod.

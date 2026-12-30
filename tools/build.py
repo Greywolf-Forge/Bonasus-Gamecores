@@ -51,6 +51,12 @@ def build(args):
         raise ValueError("Expected a positive job count")
     windows = args.system == "windows"
     features, cfg = recipe(args.source, args.system)
+    local = getattr(args, "local", False)
+    if local:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import author
+        descriptor = author.describe(args.source, args.system)
     cxx = args.cxx or ("x86_64-w64-mingw32-g++" if windows else "g++")
     executable = shutil.which(cxx)
     if executable is None:
@@ -148,7 +154,13 @@ def build(args):
             symbols.write_text("{ local: _ZnwmRKSt9nothrow_t; };\n", encoding="ascii")
             link.append("-Wl,--version-script=" + str(symbols))
     image = work / name
+    if local:
+        def compile_stamp(source, obj):
+            subprocess.run([cxx, *flags, "-c", source, "-o", obj], check=True)
+        objects.append(author.build_stamp(work, descriptor, compile_stamp))
     subprocess.run([cxx, "-shared", *link, "-o", image, *objects, *libs], check=True)
+    if local:
+        author.record(work, descriptor, image)
     print(f"{len(objects) + len(threads)} files compiled")
     print(sha256(image.read_bytes()).hexdigest(), image.name)
 
@@ -161,6 +173,8 @@ if __name__ == "__main__":
     parser.add_argument("--python", type=Path, required=True, help="target CPython 3.14 prefix")
     parser.add_argument("--pybind11", type=Path, required=True, help="pybind11 include directory")
     parser.add_argument("--cxx", help="compiler executable")
+    if Path(__file__).with_name("author.py").is_file():
+        parser.add_argument("--local", action="store_true", help="embed a compatible built-in adapter contract")
     parser.add_argument("--mingw-lib", type=Path, help="additional MinGW runtime library directory")
     parser.add_argument("-j", "--jobs", type=int, default=2)
     build(parser.parse_args())

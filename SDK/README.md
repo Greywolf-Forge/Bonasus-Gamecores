@@ -1,6 +1,6 @@
 # GameCore for your mod
 
-[Polski](#polski) · [English](#english) · [Porter SDK / SDK porter](Porter.md) · [Budowanie / Building](Build.md) · [Pakowanie / Packaging](Packages.md)
+[Polski](#polski) · [English](#english) · [Porter SDK / SDK porter](Porter.md) · [Budowanie / Building](Build.md) · [Lokalne GameCore / Local GameCores](Build.md#lokalne-gamecore--local-gamecores) · [Pakowanie / Packaging](Packages.md)
 
 ## Polski
 
@@ -8,7 +8,7 @@
 
 Otwórz folder wydanej wersji moda. Sprawdź, czy w `Assets` jest plik `CvGameCoreDLL.dll`.
 
-- **Jest plik `BonasusGameCore.source`, brak DLL.** Postępuj zgodnie z instrukcją dla [CoM](../Mods/Chronicles-of-Mankind/1.3.4/).
+- **Jest plik `BonasusGameCore.source`, brak DLL.** Plik identyfikuje reguły. Może należeć do [CoM](../Mods/Chronicles-of-Mankind/1.3.4/) albo do [lokalnego GameCore autora](Build.md#lokalne-gamecore--local-gamecores). Zachowaj go razem z modem.
 - **Nie ma żadnego z tych plików.** Mod korzysta z GameCore BTS 3.19. Tak działa [BUG 4.4](../Mods/BUG/4.4/). Nadal warto sprawdzić skrypty Pythona, XML, interfejs i zapis gry.
 - **Plik jest.** Sprawdź jego SHA-256. [BULL 1.2](../Mods/BULL/1.2-b182/) i sam BUG mogą znajdować się w tak samo nazwanym folderze. To zawartość DLL pozwala dobrać właściwy GameCore.
 
@@ -28,7 +28,11 @@ Windows PowerShell
 
 Masz źródła C++ i oryginalną DLL swojego moda? [Przygotuj kod x64 porterem](Porter.md#polski).
 
-### Jak zgłosić nową wersję?
+### Własna dystrybucja
+
+W Bonasusie od 0.1.4-alpha możesz korzystać z wbudowanych adapterów dla K-Mod 1.46 i Better BTS AI 1.01, w tym wariantu 48 cywilizacji dla Better BTS AI. [Zbuduj i zainstaluj lokalny GameCore](Build.md#lokalne-gamecore--local-gamecores). Działa również z nowym modem bez oryginalnej biblioteki x86. Nie musisz zgłaszać moda do katalogu. Zasady udostępniania źródeł zależą od użytych licencji. Własne, dynamicznie wczytywane adaptery pozostają poza zakresem tej wersji.
+
+### Jak zgłosić nową wersję do katalogu?
 
 [Otwórz zgłoszenie](https://github.com/Greywolf-Forge/Bonasus-Gamecores/issues/new). Podaj nazwę i dokładną wersję moda, system oraz wynik polecenia. Jeśli mod nie ma własnej DLL, wystarczy informacja, że używa BTS. Nie załączaj plików gry.
 
@@ -54,7 +58,7 @@ Przed wklejeniem fragmentu logu usuń prywatne ścieżki.
 
 Open the folder of the mod version you released. Look for `Assets/CvGameCoreDLL.dll`.
 
-- **Source receipt only.** If the folder contains `BonasusGameCore.source` and no DLL, follow the [CoM instructions](../Mods/Chronicles-of-Mankind/1.3.4/).
+- **Source receipt only.** Keep `BonasusGameCore.source` with the mod. This file can identify [CoM](../Mods/Chronicles-of-Mankind/1.3.4/) or a [local GameCore](Build.md#lokalne-gamecore--local-gamecores) distributed by the author.
 - **Neither file.** Your mod uses the BTS 3.19 GameCore, just like [BUG 4.4](../Mods/BUG/4.4/). Test your Python scripts, XML, interface and saved games as well.
 - **DLL present.** Check its SHA-256. [BULL 1.2](../Mods/BULL/1.2-b182/) and standalone BUG can use the same folder name. The contents of the DLL tell Bonasus which GameCore to use.
 
@@ -74,7 +78,11 @@ Windows PowerShell
 
 Have your mod’s C++ sources and original DLL? [Prepare x64 sources with the porter](Porter.md#english).
 
-### How do I request support for a version?
+### Independent distribution
+
+Bonasus 0.1.4-alpha introduces local builds for SDKs compatible with K-Mod 1.46 or Better BTS AI 1.01, including the 48 civilization variant of Better BTS AI. [Build and install a local GameCore](Build.md#lokalne-gamecore--local-gamecores), even for a new mod without an original x86 DLL. Catalog registration is optional. Your source distribution obligations depend on the licences involved. This version uses the adapters built into the player.
+
+### How do I request a catalog entry?
 
 [Open an issue](https://github.com/Greywolf-Forge/Bonasus-Gamecores/issues/new). Include the mod name, exact version, operating system and command output. If your mod uses the BTS GameCore, say so. Please leave game files out of the report.
 
