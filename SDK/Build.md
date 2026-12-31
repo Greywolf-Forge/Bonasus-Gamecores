@@ -12,6 +12,8 @@ Dla BTS 3.19 i samodzielnego BUG 4.4 użyj paczki `bts319-source.zip`. Zawiera o
 
 Jeśli profil używa Boost.Thread, na Linuksie potrzebny jest również program `ar` z GNU binutils. Skrypt tworzy archiwum z dołączonych źródeł.
 
+Profil FASTBuild (`c2c11687`) wymaga też nagłówków Boost 1.89.0 i sparsehash 2.0.4 oraz statycznego Xerces-C 3.3.0 dla docelowego systemu. Dodaj do polecenia `--boost "$BOOST_INCLUDE" --sparsehash "$SPARSEHASH_INCLUDE" --xerces "$XERCES_PREFIX"`. Katalog Xerces powinien zawierać `include/xercesc` i `lib64/libxerces-c.a` albo `lib/libxerces-c.a`. Parametry CMake są podane [poniżej](#xerces-c).
+
 Polecenia tworzą osobne katalogi wynikowe. W razie błędu zajrzyj do pliku `.cpp.log` danej jednostki. Po zmianie kodu użyj nowego katalogu. Zmiana kompilatora lub bibliotek może zmienić sumę pliku wynikowego. Przed [pakowaniem](Packages.md#polski) porównaj wersję SDK i przetestuj bibliotekę z właściwym adapterem, łącznie z zapisem i ponownym wczytaniem gry. Samodzielna kompilacja nie dodaje pliku do listy wydań obsługiwanych przez grę.
 
 ## English
@@ -24,6 +26,8 @@ For BTS 3.19 and standalone BUG 4.4, use `bts319-source.zip`. It includes both b
 
 For profiles using Boost.Thread, Linux builds also need `ar` from GNU binutils. The script builds a static archive from the supplied sources.
 
+The FASTBuild profile (`c2c11687`) also needs Boost 1.89.0 and sparsehash 2.0.4 headers and static Xerces-C 3.3.0 for the target system. Add `--boost "$BOOST_INCLUDE" --sparsehash "$SPARSEHASH_INCLUDE" --xerces "$XERCES_PREFIX"` to the build command. The Xerces prefix should contain `include/xercesc` and either `lib64/libxerces-c.a` or `lib/libxerces-c.a`. See [CMake options](#xerces-c).
+
 Each command creates a new output directory. If compilation fails, check the corresponding `.cpp.log` file. Use a fresh directory after changing the source. Different compilers or libraries can change the resulting digest. Before [packaging](Packages.md#english), check the SDK version and test the library with its matching adapter, including saving and reloading the game. Building a local copy does not add it to the releases supported by the game.
 
 ## Inputs
@@ -34,6 +38,14 @@ Each command creates a new output directory. If compilation fails, check the cor
 | `PYBIND11` | `pybind11/pybind11.h` |
 | `PY_LINUX` | `include/python3.14/Python.h`, `lib/libpython3.14.so` |
 | `PY_WINDOWS` | `include/Python.h`, `libs/python314.lib` |
+
+### Xerces-C
+
+| Target | CMake |
+| --- | --- |
+| Linux x64 and Windows x64 | `-DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=17 -DBUILD_SHARED_LIBS=OFF -Dnetwork=OFF -Dxmlch-type=char16_t -DCMAKE_INSTALL_LIBDIR=lib64` |
+| Linux x64 | `-DCMAKE_POSITION_INDEPENDENT_CODE=ON -Dtranscoder=gnuiconv` |
+| Windows x64 | `-DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=x86_64 -DCMAKE_C_COMPILER=x86_64-w64-mingw32-gcc -DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-g++ -Dtranscoder=windows` |
 
 ## Commands
 
