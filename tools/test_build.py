@@ -63,6 +63,39 @@ class SourceBuild(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Linux"):
             build.recipe(self.sources, "windows")
 
+    def test_definitions_and_pe_layout(self):
+        shutil.copytree(self.sdk, self.sources / "windows")
+        flags = ['VERSION="v45.BETA.8870"', "BUILD=FinalRelease", "LOG_AI"]
+        cfg = self.spec["windows"] = dict(units=self.config["units"], features=flags,
+                                          force_include=["base.cpp"], toolchain="fastbuild",
+                                          image_base="0x1d1870000")
+        self.save()
+        self.assertEqual(build.recipe(self.sources, "windows"), (flags, cfg))
+        for key, value in [("features", ["X=-I."]), ("features", ["X=1 -o out"]),
+                           ("features", ['X="unfinished']), ("features", "XY"),
+                           ("force_include", ["other.cpp"]), ("precompile", ["base.cpp"]),
+                           ("image_base", "0x1d1870001"), ("image_base", "0x1d1870000,--help"),
+                           ("toolchain", "other")]:
+            with self.subTest(key=key, value=value):
+                self.spec["windows"] = dict(cfg, **{key: value})
+                self.save()
+                with self.assertRaises(ValueError):
+                    build.recipe(self.sources, "windows")
+
+    def test_fastbuild_inputs(self):
+        args = SimpleNamespace(boost=self.root, sparsehash=self.root, xerces=self.root)
+        with self.assertRaisesRegex(ValueError, "Xerces"):
+            build.fastbuild(args, False)
+        for rel in ("lib64/libxerces-c.a", "include/xercesc/util/XercesVersion.hpp",
+                    "boost/version.hpp", "google/sparse_hash_map"):
+            path = self.root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        for windows, option in [(True, "-Du_int16_t=uint16_t"), (False, "-fno-gnu-unique")]:
+            flags, library = build.fastbuild(args, windows)
+            self.assertIn(option, flags)
+            self.assertEqual(library, self.root / "lib64/libxerces-c.a")
+
     def gcc_args(self):
         if not sys.platform.startswith("linux") or sys.version_info[:2] != (3, 14) or not shutil.which("g++"):
             self.skipTest("Smoke test needs Linux x64, GCC and CPython 3.14 development files")

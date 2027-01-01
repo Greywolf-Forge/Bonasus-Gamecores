@@ -30,6 +30,20 @@ For [Chronicles of Mankind 1.3.4](Mods/Chronicles-of-Mankind/1.3.4/), prepare a 
 
 [For mod authors](SDK/#english) · [SDK porter](SDK/Porter.md#english) · [Build from source](SDK/Build.md#english) · [Packages and updates](SDK/Packages.md#english) · [ABI](ABI/)
 
+## [gc-8](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-8)
+
+**PL** · Bonasus **0.1.5-alpha** obsługuje Caveman2Cosmos SVN r11687. Użyj ścieżki z samymi znakami ASCII. Wcześniejsze profile zachowują dotychczasowe biblioteki.
+
+**EN** · Bonasus **0.1.5-alpha** supports Caveman2Cosmos SVN r11687. Use an ASCII-only install path. Existing profiles keep their current libraries.
+
+| GameCore | Linux x64 | Windows x64 (experimental) | Źródła x64 / x64 sources |
+| --- | --- | --- | --- |
+| [Caveman2Cosmos v45 · SVN r11687](Mods/Caveman2Cosmos/r11687/) | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-8/c2c11687-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-8/c2c11687-windows-amd64.zip) | [ZIP](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-8/c2c11687-source.zip) |
+
+[Opcjonalne poprawki grafiki dla C2C i CoM](Mods/Art.md#polski) · [Optional C2C and CoM art repairs](Mods/Art.md#english)
+
+[SHA256SUMS · gc-8](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-8/SHA256SUMS)
+
 ## [gc-7](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-7)
 
 **PL** · W Bonasusie **0.1.4-alpha** wybierz mod w **Load a Mod**. Dla Advanced Civ i Better BTS AI możesz tam pobrać i wybrać wariant 18 lub 48 cywilizacji. Wznów zapisaną partię z wariantem, z którym ją rozpocząłeś. BUFFY służy do gry offline bez certyfikacji HoF i GOTM. RevolutionDCM 3.00 to wersja przedpremierowa. Trzymaj ją w osobnym katalogu.
@@ -122,3 +136,4 @@ For [Chronicles of Mankind 1.3.4](Mods/Chronicles-of-Mankind/1.3.4/), prepare a 
 - [Realism Invictus 3.81 · r5563](Mods/Realism-Invictus/3.81-r5563/)
 - [Realism Invictus 4.0 · r5681](Mods/Realism-Invictus/4.0-r5681/)
 - [Realism Invictus 4.01 · r5685](Mods/Realism-Invictus/4.01-r5685/)
+- [Caveman2Cosmos v45 · SVN r11687](Mods/Caveman2Cosmos/r11687/)

@@ -4,6 +4,8 @@
 
 ## Polski
 
+[Opcjonalne poprawki grafiki dla C2C i CoM](../../Art.md#polski)
+
 Potrzebujesz własnej legalnej kopii *Civilization IV: Beyond the Sword* 3.19, zainstalowanego CoM 1.3.3 z grafiką i dźwiękami, programu Git oraz Pythona 3.10 lub nowszego. Na Linuksie x64 potrzebujesz Bonasusa od 0.1.2-alpha, na Windows x64 od 0.1.3-alpha.
 
 1. Wypakuj `com134-source.zip` poza katalogiem gry. Wejdź do katalogu `com134` z plikiem `sources.json`.
@@ -14,6 +16,8 @@ Potrzebujesz własnej legalnej kopii *Civilization IV: Beyond the Sword* 3.19, z
 Instalator tworzy osobny katalog. Zachowuje ustawienia, media i wybór modułów z Twojej instalacji, a skrypty i XML bierze z przypiętej wersji 1.3.4. Poprawia ścieżki do modeli na podstawie zawartości archiwów oraz wybór gracza po rewolucji. W mediach 1.3.3 brakuje efektu suszy oraz modeli i ikon części nowych budynków, w tym straży pożarnej. Do testów używaj kopii zapisów.
 
 ## English
+
+[Optional C2C and CoM art repairs](../../Art.md#english)
 
 You need your own legitimate copy of *Civilization IV: Beyond the Sword* 3.19, an installation of CoM 1.3.3 with its graphics and sound, Git and Python 3.10 or later. Use Bonasus 0.1.2-alpha or later on Linux x64 and 0.1.3-alpha or later on Windows x64.
 

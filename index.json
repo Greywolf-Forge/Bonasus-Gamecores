@@ -581,6 +581,36 @@
           "size": 3318763
         }
       ]
+    },
+    {
+      "id": "c2c11687",
+      "name": "Caveman2Cosmos",
+      "version": "v45 r11687",
+      "sdk": "Subversion r11687 (2ae7231faed4f2fa5d49a363e896a397d5febb4f)",
+      "abi": 1,
+      "original_dll_sha256": [
+        "d62b6fd4d13cbdbc6a28a5757ff46f500940c8bdfef5ef94a341c504943b794d"
+      ],
+      "credits": "Firaxis Games / 2K, Caveman2Cosmos team and contributors, Bonasus contributors",
+      "license": "See Notices/ in each package",
+      "packages": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "release": "gc-8",
+          "library_sha256": "c317168579a2cc17e7ac6d70fcc25cc881eac6dccde0405adda51852f1539136",
+          "sha256": "ab45f8e6adde0dff55aac388adb214af82f02df3ace822288837574310a26d63",
+          "size": 7248778
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "release": "gc-8",
+          "library_sha256": "2a052e09d657ffdd727fb617e992b7bdcf652dcdc9ef975b5871d598ad1bbebe",
+          "sha256": "3f93c28240bd7eabc60a86137e5f8ad0531e89a0c82d212b8bac8ad06244d6c7",
+          "size": 6346214
+        }
+      ]
     }
   ]
 }

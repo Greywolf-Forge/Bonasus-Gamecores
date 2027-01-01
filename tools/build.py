@@ -19,7 +19,7 @@ def recipe(root, system):
         raise ValueError("Invalid translation unit list")
     if set(units) != {p.name for p in (root / system).glob("*.cpp")}:
         raise ValueError("Source tree differs from the translation unit list")
-    for option in ("precompile", "cpp20", "hidden"):
+    for option in ("precompile", "force_include", "cpp20", "hidden"):
         if not set(config.get(option, [])) <= set(units):
             raise ValueError(f"Unknown translation unit in {option}")
     if set(config.get("cpp20", [])) & set(config.get("precompile", [])):
@@ -39,11 +39,41 @@ def recipe(root, system):
             raise ValueError("Invalid Boost.Thread units")
         if len({Path(s).stem for s in threads}) != len(threads):
             raise ValueError("Duplicate Boost.Thread object")
+    if "toolchain" in config and config["toolchain"] != "fastbuild":
+        raise ValueError("Unknown toolchain")
+    if "image_base" in config and (system != "windows" or not isinstance(config["image_base"], str)
+                                    or not re.fullmatch(r"0x[1-7][0-9a-f]{4}0000", config["image_base"])):
+        raise ValueError("Expected a 64 KiB aligned x64 Windows DLL base")
+    if set(config.get("force_include", [])) & set(config.get("precompile", [])):
+        raise ValueError("Conflicting project header options")
     features = config.get("features", spec["features"])
+    if not isinstance(features, list):
+        raise ValueError("Expected a feature list")
     for feature in features:
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", feature):
+        if not isinstance(feature, str) or not re.fullmatch(
+            r'[A-Za-z_][A-Za-z_0-9]*(?:=(?:[A-Za-z_][A-Za-z_0-9]*|"[A-Za-z_0-9.-]+"))?', feature
+        ):
             raise ValueError(f"Invalid feature {feature}")
     return features, config
+
+
+def fastbuild(args, windows):
+    if not all((args.xerces, args.boost, args.sparsehash)):
+        raise ValueError("FASTBuild requires --xerces, --boost and --sparsehash")
+    prefix = args.xerces.resolve()
+    archives = [prefix / folder / "libxerces-c.a" for folder in ("lib64", "lib")]
+    library = next((path for path in archives if path.is_file()), None)
+    if library is None:
+        raise ValueError(f"Missing static Xerces-C library in {prefix}")
+    flags = ["-DXERCES_STATIC_LIBRARY=1", "-Wno-attributes",
+             "-Du_int16_t=uint16_t" if windows else "-fno-gnu-unique"]
+    for path, header in ((prefix / "include", "xercesc/util/XercesVersion.hpp"),
+                         (args.boost.resolve(), "boost/version.hpp"),
+                         (args.sparsehash.resolve(), "google/sparse_hash_map")):
+        if not (path / header).is_file():
+            raise ValueError(f"Missing {header} in {path}")
+        flags.extend(["-isystem", str(path)])
+    return flags, library
 
 
 def build(args):
@@ -71,6 +101,7 @@ def build(args):
         raise ValueError("Expected CPython 3.14 and pybind11 headers")
     if work.is_relative_to((args.source / args.system).resolve()):
         raise ValueError("Choose an output directory outside the source tree")
+    extra, static = fastbuild(args, windows) if cfg.get("toolchain") else ([], None)
     work.mkdir(parents=True, exist_ok=False)
     sdk = work / "sdk"
     shutil.copytree(args.source / args.system, sdk)
@@ -93,9 +124,7 @@ def build(args):
             flags.append("-pthread")
         if cfg.get("local_allocator"):
             flags.append("-fno-sized-deallocation")
-
-
-
+    flags.extend(extra)
     pch = work / "pch.h"
 
     def compile_one(name):
@@ -109,6 +138,8 @@ def build(args):
             options = ["-x", "c++-header"]
         elif name in cfg.get("precompile", []):
             options = ["-include", str(pch), "-Werror=invalid-pch"]
+        elif name in cfg.get("force_include", []):
+            options = ["-include", "CvGameCoreDLL.h"]
         if name in cfg.get("cpp20", []):
             options.append("-std=c++20")
         if name in cfg.get("hidden", []):
@@ -130,7 +161,8 @@ def build(args):
     name = "X5GameCore.dll" if windows else "libCvGameCoreDLL.so"
     if windows:
 
-        link = ["-Wl,--no-insert-timestamp,--export-all-symbols,--disable-auto-image-base"]
+        base = "--image-base," + cfg["image_base"] if "image_base" in cfg else "--disable-auto-image-base"
+        link = ["-Wl,--no-insert-timestamp,--export-all-symbols," + base]
         libs = [py / "libs/python314.lib", "-lpsapi"]
         if args.mingw_lib:
             libs.insert(0, "-L" + str(args.mingw_lib.resolve()))
@@ -153,6 +185,8 @@ def build(args):
             symbols = work / "local.map"
             symbols.write_text("{ local: _ZnwmRKSt9nothrow_t; };\n", encoding="ascii")
             link.append("-Wl,--version-script=" + str(symbols))
+    if static:
+        libs.insert(-1 if windows else 0, static)
     image = work / name
     if local:
         def compile_stamp(source, obj):
@@ -172,6 +206,9 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path, help="new directory for build products")
     parser.add_argument("--python", type=Path, required=True, help="target CPython 3.14 prefix")
     parser.add_argument("--pybind11", type=Path, required=True, help="pybind11 include directory")
+    parser.add_argument("--xerces", type=Path, help="target static Xerces-C installation prefix")
+    parser.add_argument("--boost", type=Path, help="Boost include directory")
+    parser.add_argument("--sparsehash", type=Path, help="sparsehash include directory")
     parser.add_argument("--cxx", help="compiler executable")
     if Path(__file__).with_name("author.py").is_file():
         parser.add_argument("--local", action="store_true", help="embed a compatible built-in adapter contract")
