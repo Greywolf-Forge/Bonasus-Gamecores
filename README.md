@@ -40,6 +40,8 @@ For [Chronicles of Mankind 1.3.4](Mods/Chronicles-of-Mankind/1.3.4/), prepare a 
 | --- | --- | --- | --- |
 | [Caveman2Cosmos v45 · SVN r11687](Mods/Caveman2Cosmos/r11687/) | [Linux](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-8/c2c11687-linux-amd64.zip) | [Windows](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-8/c2c11687-windows-amd64.zip) | [ZIP](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-8/c2c11687-source.zip) |
 
+[Opcjonalne poprawki grafiki dla C2C i CoM](Mods/Art.md#polski) · [Optional C2C and CoM art repairs](Mods/Art.md#english)
+
 [SHA256SUMS · gc-8](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/download/gc-8/SHA256SUMS)
 
 ## [gc-7](https://github.com/Greywolf-Forge/Bonasus-Gamecores/releases/tag/gc-7)

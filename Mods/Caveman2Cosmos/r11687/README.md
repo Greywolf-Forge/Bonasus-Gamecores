@@ -6,6 +6,8 @@
 
 ## Polski
 
+[Opcjonalne poprawki grafiki dla C2C i CoM](../../Art.md#polski)
+
 Wymaga Bonasusa 0.1.5-alpha lub nowszej zgodnej wersji, BTS 3.19 i własnej instalacji Caveman2Cosmos r11687. Użyj ścieżki z samymi znakami ASCII. Inaczej skrypty moda mogą nie wczytać ustawień BUG.
 
 W **Load a Mod** wybierz **Caveman2Cosmos**. Przy ręcznej instalacji skopiuj bibliotekę z katalogu `Assets` paczki do `Caveman2Cosmos/Assets`. Zachowaj oryginalny plik `CvGameCoreDLL.dll`. Zrób kopię ważnych zapisów. Wyniki kolejnych tur mogą się różnić od oryginalnej gry.
@@ -13,6 +15,8 @@ W **Load a Mod** wybierz **Caveman2Cosmos**. Przy ręcznej instalacji skopiuj bi
 [Budowanie ze źródeł](../../../SDK/Build.md#polski)
 
 ## English
+
+[Optional C2C and CoM art repairs](../../Art.md#english)
 
 Requires Bonasus 0.1.5-alpha or a later compatible version, BTS 3.19 and your own installation of Caveman2Cosmos r11687. Use an ASCII-only path so the mod scripts can load BUG settings.
 
